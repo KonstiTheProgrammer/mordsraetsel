@@ -17,7 +17,7 @@ const CHARS = {
   fiona: { name: 'Fiona', role: 'Pianistin', icon: 'music-notes', color: '#de4f74' },
   gustav: { name: 'Gustav', role: 'Kapitän', icon: 'anchor', color: '#3f7fd6' },
   hanna: { name: 'Hanna', role: 'Reporterin', icon: 'newspaper-clipping', color: '#d9a531' },
-  opfer: { name: 'Opfer', role: 'Opfer', icon: 'skull', color: '#9aa1b2' },
+  opfer: { name: 'Opfer', role: 'Opfer', icon: 'skull', color: '#4b5366' },
 };
 const OBJECTS = {
   chair: { name: 'Stuhl', icon: 'chair', occ: true },
@@ -155,9 +155,10 @@ function closeAllModals() {
   $$('#modal-root .modal-wrap').forEach((m) => m._close && m._close());
 }
 
+const portrait = (key) => `<img class="pt" src="assets/p/${key}.svg" alt="" draggable="false" decoding="async">`;
 function avatarHTML(key, cls = '') {
   const ch = CHARS[key];
-  return `<span class="av ${key === 'opfer' ? 'victim' : ''} ${cls}" style="--c:${ch.color}">${icon(ch.icon)}</span>`;
+  return `<span class="av ${key === 'opfer' ? 'victim' : ''} ${cls}" style="--c:${ch.color}">${portrait(key)}</span>`;
 }
 function playerDot(p, cls = '') {
   return `<span class="pdot ${cls}" style="--pc:${esc(p.color)}" title="${esc(p.name)}">${esc((p.name || '?').slice(0, 1).toUpperCase())}</span>`;
@@ -371,6 +372,10 @@ function renderHome() {
       <h1>Mords<em>rätsel</em></h1>
       <p class="tag">Mordoku-Krimirätsel zu zweit. Setzt die Verdächtigen in den Grundriss,
       kombiniert die Aussagen – und findet heraus, wer <b>allein mit dem Opfer</b> war.</p>
+      <div class="lineup">${Object.keys(CHARS)
+        .filter((k) => k !== 'opfer')
+        .map((k) => `<span class="lu" title="${CHARS[k].name}, ${CHARS[k].role}">${avatarHTML(k)}<small>${CHARS[k].name}</small></span>`)
+        .join('')}</div>
     </section>
 
     <section class="card start-card">
@@ -493,6 +498,7 @@ function renderCaseList() {
                 <span class="case-no">Fall ${String(P.id).padStart(2, '0')} · ${P.size}×${P.size}</span>
                 <b class="case-title">${esc(P.title)}</b>
                 <span class="case-victim">${icon('skull')} ${esc(P.victim)}</span>
+                <span class="stack">${P.people.map((k) => avatarHTML(k)).join('')}</span>
                 ${status}
               </div>
             </button>`;
@@ -659,7 +665,7 @@ function renderBoard(P, s) {
     ppl.forEach((i, n) => {
       const ch = charOf(P, i);
       const v = P.people[i] === 'opfer';
-      html += `<span class="tok ${v ? 'victim' : ''} ${bad.has(i) ? 'bad' : ''} ${s.hints.has(i) ? 'locked' : ''} ${ppl.length > 1 ? 'stack' + n : ''} ${ui.armed === i ? 'armed' : ''}" style="--c:${ch.color}" title="${esc(v ? 'Opfer' : ch.name)}">${icon(ch.icon)}${s.hints.has(i) ? `<em class="lock">${icon('lightbulb')}</em>` : ''}</span>`;
+      html += `<span class="tok ${v ? 'victim' : ''} ${bad.has(i) ? 'bad' : ''} ${s.hints.has(i) ? 'locked' : ''} ${ppl.length > 1 ? 'stack' + n : ''} ${ui.armed === i ? 'armed' : ''}" style="--c:${ch.color}" title="${esc(v ? 'Opfer' : ch.name)}">${portrait(P.people[i])}${s.hints.has(i) ? `<em class="lock">${icon('lightbulb')}</em>` : ''}</span>`;
     });
     const sig = cls + '|' + html;
     if (ui.cellCache[c] !== sig) {

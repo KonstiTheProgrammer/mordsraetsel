@@ -32,4 +32,5 @@ und findet heraus, wer **allein mit dem Opfer** war.
   node tools/generate.mjs
   ```
 
+- Porträts der Verdächtigen: eigene Vektorgrafiken aus `tools/portraits.mjs` (`node tools/portraits.mjs`).
 - Icons: [Phosphor Icons](https://phosphoricons.com) (MIT).

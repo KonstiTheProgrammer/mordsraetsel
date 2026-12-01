@@ -979,6 +979,80 @@ html.mr-playing, html.mr-playing body, html.mr-playing .scrim, html.mr-playing .
 /* landscape phones: the notch can be on either side */
 body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
 
+/* ------------------------------------------------------------------ ROUND 3: Zusammen spielen + Gemeinsam ermitteln */
+.team-card, .coop-card { position: relative; display: grid; gap: 10px; padding: 18px 20px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+.coop-card { border-color: var(--accent); background: linear-gradient(135deg, var(--accent-soft), transparent 60%), var(--surface); }
+.opt-team .team-card { box-shadow: none; padding: 0; border: 0; background: none; }
+.team-title, .coop-title { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-xl); color: var(--accent); }
+.coop-title { font-size: var(--fs-2xl); }
+.team-title svg, .coop-title svg { width: 24px; height: 24px; flex: none; }
+.coop-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.coop-lead { max-width: 62ch; }
+.coop-sub { font-weight: 600; }
+.team-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.team-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.team-code-inline { font-family: var(--font-mono, "Courier Prime", monospace); font-size: var(--fs-lg); letter-spacing: .06em; }
+.team-code { margin: 10px 0; text-align: center; font-family: var(--font-mono, "Courier Prime", monospace); font-weight: 700; font-size: clamp(26px, 7vw, 38px); letter-spacing: .08em; color: var(--accent); padding: 10px; border-radius: var(--r-md); background: var(--accent-soft); user-select: all; -webkit-user-select: all; }
+.team-link { display: flex; gap: 8px; margin: 8px 0; }
+.team-link .input { flex: 1 1 auto; min-width: 0; font-size: var(--fs-sm); }
+.team-link .btn { flex: none; }
+.team-link svg, .team-actions svg { width: 18px; height: 18px; }
+.team-input { font-family: var(--font-mono, "Courier Prime", monospace); font-size: var(--fs-lg); letter-spacing: .08em; text-transform: uppercase; }
+.team-err { margin-top: 8px; color: var(--crime); font-weight: 600; }
+.team-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.team-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.team-chip.is-online { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.team-chip.is-offline { background: var(--brass-soft); color: var(--brass); }
+.team-chip.is-connecting::before { animation: team-blink 1.2s ease-in-out infinite; }
+@keyframes team-blink { 50% { opacity: .25; } }
+.coop-running { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+.coop-running .avatar { width: 52px; height: 52px; }
+.coop-case { font-size: var(--fs-lg); }
+@media (max-width: 560px) { .coop-running { grid-template-columns: auto minmax(0, 1fr); } .coop-running .btn { grid-column: 1 / -1; } }
+.coop-invite-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.coop-invite-head h2 { font-size: var(--fs-xl); line-height: 1.2; }
+.case-wrap .case-duel.second { top: 52px; }
+.case-coop { color: var(--accent); }
+
+/* play screen: partner in the top bar, feed, loading veil, partner selection */
+.partner-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 4px; border-radius: 999px; background: var(--accent-soft); }
+.partner-chip[hidden] { display: none; }
+.pc-partner { position: relative; display: inline-grid; }
+.pc-partner .avatar { width: 30px; height: 30px; opacity: .55; }
+.pc-partner.is-online .avatar { opacity: 1; }
+.pc-partner i { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); border: 2px solid var(--bg); }
+.pc-partner.is-online i { background: var(--ok); }
+.pc-label { font-size: var(--fs-xs); font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+@media (max-width: 640px) { .pc-label { display: none; } }
+.coop-feed { position: absolute; left: 10px; bottom: 10px; z-index: 6; display: grid; gap: 6px; justify-items: start; pointer-events: none; max-width: calc(100% - 20px); }
+.cf-item { padding: 5px 11px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: var(--shadow-1); font-size: var(--fs-xs); font-weight: 600; color: var(--ink); animation: cf-in .25s ease-out both; transition: opacity .35s ease, transform .35s ease; }
+.cf-item.leaving { opacity: 0; transform: translateY(6px); }
+@keyframes cf-in { from { opacity: 0; transform: translateY(6px); } }
+.coop-veil { position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border-radius: var(--r-md); }
+.coop-veil[hidden] { display: none; }
+.coop-veil span { padding: 8px 14px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-1); font-weight: 600; }
+.tray-item.is-partner-sel { box-shadow: 0 0 0 3px var(--partner, var(--brass)); }
+.coop-win { display: flex; align-items: center; gap: 14px; margin: 4px 0 8px; }
+.coop-win b { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-2xl); color: var(--ok); }
+.coop-avatars { display: inline-flex; }
+.coop-avatars .avatar { width: 54px; height: 54px; }
+.coop-avatars .avatar + .avatar { margin-left: -14px; }
+
+/* statistics: our progress + solved together */
+.team-progress { padding: 18px; display: grid; gap: 10px; }
+.tp-head { display: flex; align-items: center; gap: 14px; }
+.tp-head h3 { font-size: var(--fs-xl); color: var(--accent); }
+.tp-avatars { display: inline-flex; }
+.tp-avatars .avatar { width: 44px; height: 44px; }
+.tp-avatars .avatar + .avatar { margin-left: -12px; }
+.team-joint { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.team-joint li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-sm); }
+.tj-case { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tj-who { display: inline-flex; }
+.tj-who .avatar { width: 24px; height: 24px; }
+.tj-who .avatar + .avatar { margin-left: -8px; }
+@media (max-width: 480px) { .team-joint li { grid-template-columns: minmax(0, 1fr) auto auto; } .team-joint .stars-inline { display: none; } }
+
 </style>
 <div id="app" class="app">
   <div id="boot" class="boot" role="status">
@@ -4643,6 +4717,56 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   }
 
   // ===========================================================================
+  // 11c. App icon (home screen / PWA / favicon) — no text, so it rasterises anywhere
+  // ===========================================================================
+  // opts: { size, maskable, favicon, frame }  viewBox 0 0 512 512, always a full opaque square
+  // (favicon: rounded square). maskable keeps every important shape inside the central 80 %.
+  function appIcon(opts) {
+    opts = opts || {};
+    var mask = !!opts.maskable, fav = !!opts.favicon, P = opts.idPrefix || ('ai' + (++autoId)), s = '', defs = '', i;
+    defs += radGrad(P + '-bg', '50%', '40%', '78%', [[0, '#1F3B36'], [0.62, '#132421'], [1, '#0A1412']]);
+    defs += linGrad(P + '-br', '0', '0', '1', '1', [[0, '#FCEBB2'], [0.42, '#D9B157'], [0.72, '#A57A2C'], [1, '#EBCB7E']]);
+    defs += linGrad(P + '-wd', '0', '0', '1', '0', [[0, '#8A5634'], [0.5, '#5E3820'], [1, '#3A2214']]);
+    defs += radGrad(P + '-gl', '35%', '30%', '80%', [[0, '#FFFFFF', 0.28], [0.55, '#CFE9EE', 0.12], [1, '#7FB3BF', 0.22]]);
+    defs += '<clipPath id="' + P + '-lens"><circle cx="0" cy="0" r="103"/></clipPath>';
+    var BR = 'url(#' + P + '-br)';
+    s += rect(0, 0, 512, 512, 'url(#' + P + '-bg)', fav ? 104 : 0);
+    if (!fav) { // faint Art-Deco sunburst
+      for (i = 0; i < 28; i++) {
+        var a = i * Math.PI / 14;
+        s += poly([[256, 250], [256 + Math.cos(a - 0.055) * 400, 250 + Math.sin(a - 0.055) * 400], [256 + Math.cos(a + 0.055) * 400, 250 + Math.sin(a + 0.055) * 400]], '#E8C66A', op(i % 2 ? 0.035 : 0.065));
+      }
+    }
+    if (!fav && !mask && opts.frame !== false) { // deco frame that survives iOS corner rounding
+      s += rect(36, 36, 440, 440, 'none', 96, st(BR, 7, op(0.92))) + rect(54, 54, 404, 404, 'none', 80, st(BR, 2.5, op(0.7)));
+      [[256, 36], [256, 476], [36, 256], [476, 256]].forEach(function (p) { s += rect(-9, -9, 18, 18, BR, 0, ' transform="translate(' + p[0] + ' ' + p[1] + ') rotate(45)"') + rect(-4, -4, 8, 8, CRIMSON, 0, ' transform="translate(' + p[0] + ' ' + p[1] + ') rotate(45)"'); });
+    }
+    if (mask) s += circle(256, 256, 200, 'none', st(BR, 6, op(0.85))) + circle(256, 256, 186, 'none', st(BR, 2, op(0.6)));
+    // --- magnifier: lens centred at (0,0), handle towards the bottom right ---
+    var g = '';
+    g += '<g transform="rotate(45)">' + rect(118, -24, 150, 48, 'url(#' + P + '-wd)', 24, st('#24140b', 3)) + rect(128, -16, 120, 7, '#ffffff', 3.5, op(0.16)) +
+      rect(108, -30, 34, 60, BR, 8, st('#5a4214', 3)) + rect(118, -30, 5, 60, '#5a4214', 0, op(0.45)) + '</g>';
+    g += circle(0, 0, 104, '#EFE5CF');
+    // a tiny floor plan inside the lens: grid, bold walls, a table, a suspect and the crime spot
+    var pl = rect(-110, -110, 220, 220, '#EFE5CF');
+    for (i = -2; i <= 2; i++) pl += line(i * 52, -110, i * 52, 110, '#2E2925', 3.2, op(0.32)) + line(-110, i * 52, 110, i * 52, '#2E2925', 3.2, op(0.32));
+    pl += path('M-110,-26 H-34 M14,-26 H26 V-110 M26,24 V110 M26,52 H110', 'none', st('#2E2925', 18) + ' stroke-linecap="square"');
+    pl += rect(48, -88, 40, 28, '#9A6A42', 5, st('#4a2e1a', 2.5)) + rect(-92, -96, 40, 22, '#7A2733', 6, st('#3b1218', 2.5));
+    pl += circle(50, 64, 15, '#1F6FB2', st('#F6EDD8', 4));
+    pl += '<g transform="translate(-50 54) scale(2.8)">' + path('M0,-11 C3.5,-4.5 7,0 7,4.5 A7,7 0 0 1 -7,4.5 C-7,0 -3.5,-4.5 0,-11 Z', CRIMSON) + ellipse(-2.4, 3, 1.6, 2.6, '#ffffff', op(0.5)) + '</g>';
+    g += '<g clip-path="url(#' + P + '-lens)">' + pl + '</g>';
+    g += circle(0, 0, 104, 'url(#' + P + '-gl)');
+    g += path('M-74,-46 A86,86 0 0 1 -20,-84', 'none', st('#ffffff', 9, op(0.55) + ROUND));
+    g += circle(0, 0, 118, 'none', st('#1d130b', 36, op(0.35))) + circle(0, 0, 118, 'none', st(BR, 30));
+    g += circle(0, 0, 103, 'none', st('#5a4214', 3)) + circle(0, 0, 133, 'none', st('#3a2a10', 3, op(0.6)));
+    g += path('M-96,-62 A114,114 0 0 1 -30,-110', 'none', st('#FFF6D6', 5, op(0.75) + ROUND));
+    var k = mask ? 0.86 : (fav ? 1.12 : 1.08), cx = 256 - 34 * k, cy = 256 - 34 * k;
+    s += '<g transform="translate(' + n(cx) + ' ' + n(cy) + ') scale(' + k + ')">' + g + '</g>';
+    var size = opts.size ? ' width="' + opts.size + '" height="' + opts.size + '"' : '';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"' + size + ' role="img" aria-label="Mordsrätsel"><defs>' + defs + '</defs>' + s + '</svg>';
+  }
+
+  // ===========================================================================
   // 12. CSS background patterns
   // ===========================================================================
   function dataUri(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'; }
@@ -4723,6 +4847,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     rank: rank,
     duelArt: duelArt,
     dailyArt: dailyArt,
+    appIcon: appIcon,
     ambientClasses: ['mr-flame', 'mr-candle', 'mr-glow', 'mr-water', 'mr-leaf', 'mr-screen'],
     miniPlan: miniPlan,
     patterns: PATTERNS
@@ -6507,7 +6632,9 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   };
 
   /* --------------------------------------------------- local storage (always guarded) */
-  const PREFIX = 'mordsraetsel:v1:';
+  // dev switch: "?device=B" gives this tab its own storage, so two tabs act like two devices
+  U.devDevice = (() => { try { const m = /[?&]device=([A-Za-z0-9]{1,8})(?:&|$)/.exec(location.search); return m ? m[1] : ''; } catch (e) { return ''; } })();
+  const PREFIX = 'mordsraetsel:v1:' + (U.devDevice ? 'dev-' + U.devDevice + ':' : '');
   U.ls = {
     get(key, dflt) {
       try { const v = window.localStorage.getItem(PREFIX + key); return v == null ? dflt : JSON.parse(v); } catch (e) { return dflt; }
@@ -6568,6 +6695,793 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
 
 </script>
 <script>
+/* ui/team.js */
+/*
+ * team.js — "Zusammen spielen" for the hosted version (namespace MR.Team, runtime helper MR.runtime()).
+ *
+ * On claude.ai the artifact runtime (window.claude) provides db/room. On the hosted page there is no
+ * runtime, so two devices that share a TEAM CODE sync over public MQTT brokers (WebSocket), without
+ * accounts or an own server. This file offers exactly the db/room interfaces the app already uses, so
+ * Store, Fall des Tages, Erfolge and the Live-Duell work unchanged. The claude runtime always wins;
+ * without a team code everything stays on the device.
+ *
+ *   PBKDF2(code) → AES-GCM key + 16-hex topic id (the code itself never leaves the device)
+ *   mordsraetsel2/<tid>/db/<collection>/<docId>  retained  {v, lamport, device, data|null}  (null = deleted)
+ *   mordsraetsel2/<tid>/dev/<device>             retained  device presence incl. joined rooms (heartbeat, last will)
+ *   mordsraetsel2/<tid>/ev/<room>/<topic>        events    {v, device, peer, data}
+ * Every payload is AES-GCM encrypted ([iv | ciphertext], base64) with the topic as additional data;
+ * whatever does not decrypt is ignored. Deletes are encrypted tombstones, so nobody without the code
+ * can change or wipe a team. Received values stay untrusted: Store and Duel sanitise them as usual.
+ */
+(function () {
+  'use strict';
+  const MR = window.MR = window.MR || {};
+  const U = MR.U;
+
+  const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+  const MQTT_SRC = ['https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js', 'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'];
+  const MQTT_SRI = 'sha384-u4uqeACkFcoKl57rBQJHVGDd1pqhW4w8X3WjTu1ZksPdxoLqdt34jpoNkJisE25W';
+  const HOSTED_BASE = 'https://konstitheprogrammer.github.io/mordsraetsel/';
+  const ROOT = 'mordsraetsel2/';
+  const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';          // no 0/O, 1/I/L
+  const COLLECTIONS = ['profiles', 'results', 'saves', 'duels', 'duellive', 'daily', 'viewers', 'coop', 'coopses'];
+  const ID_RE = /^[A-Za-z0-9_.-]{1,120}$/;
+  const ROOM_RE = /^[a-z0-9][a-z0-9_.-]{0,47}$/;
+  const TOPIC_RE = /^[a-z][a-z0-9_.-]{0,47}$/;
+  const HB_ROOM_MS = 5000, HB_IDLE_MS = 15000;                  // heartbeat while in a duel room / otherwise
+  const DEVICE_STALE_MS = 40000, PEER_STALE_MS = 16000;
+  const SETTLE_QUIET_MS = 1200, SETTLE_MAX_MS = 6000;
+  const MAX_TEXT = 400000, MAX_PRESENCE = 4096;
+  const PRIVACY = 'Spielnamen und Zeiten werden verschlüsselt über öffentliche Server ausgetauscht.';
+  const ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+
+  const Team = MR.Team = { PRIVACY: PRIVACY };
+
+  /* ================================================================= helpers */
+  const hasClaude = () => { try { return !!(window.claude && typeof window.claude.use === 'function'); } catch (e) { return false; } };
+  const cryptoOk = () => {
+    try { return !!(window.crypto && crypto.subtle && crypto.getRandomValues && window.TextEncoder && window.WebSocket && window.isSecureContext !== false); }
+    catch (e) { return false; }
+  };
+  const randBytes = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return a; };
+  const rid = () => Array.from(randBytes(10), (b) => (b % 36).toString(36)).join('');
+  function randChars(n) {
+    let out = '';
+    while (out.length < n) randBytes(24).forEach((b) => { if (b < 248 && out.length < n) out += ALPHABET[b % 31]; }); // no modulo bias
+    return out;
+  }
+  function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+  function unb64(str) { const s = atob(str); const out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; }
+  const clone = (v) => (v == null ? v : JSON.parse(JSON.stringify(v)));
+  const stable = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, key) => { o[key] = x[key]; return o; }, {}) : x));
+  /** last-writer-wins order: higher lamport, then device id */
+  const newer = (a, b) => !b || a.lamport > b.lamport || (a.lamport === b.lamport && String(a.device) > String(b.device));
+
+  /* ================================================================= team code */
+  function normalize(input) {
+    let s = String(input || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (s.indexOf('MORD') === 0) s = s.slice(4);
+    if (s.length < 4 || s.length > 16) return null;
+    for (let i = 0; i < s.length; i++) if (ALPHABET.indexOf(s[i]) < 0) return null;
+    return 'MORD' + s;
+  }
+  const pretty = (code) => (code ? 'MORD-' + (code.slice(4).match(/.{1,4}/g) || []).join('-') : '');
+  function linkFor(code) {
+    const onPages = /(^|\.)github\.io$/.test(location.hostname);
+    return (onPages ? HOSTED_BASE : location.origin + location.pathname) + '#team-' + code;
+  }
+  function loadTeam() {
+    const t = U.ls.get('team', null);
+    const code = t && normalize(t.code);
+    return code ? { code: code, since: Number(t.since) || 0 } : null;
+  }
+  Team.normalize = normalize;
+  Team.pretty = pretty;
+  Team.newCode = () => 'MORD' + randChars(8);               // ~40 bit: guessing it from the topic id is hopeless
+  Team.available = () => !hasClaude() && cryptoOk() && /^https?:$/.test(location.protocol);
+  Team.code = () => { const t = Team.available() ? loadTeam() : null; return t ? t.code : null; };
+  Team.inTeam = () => !!Team.code();
+  Team.link = (code) => linkFor(code || Team.code() || '');
+
+  /* ================================================================= crypto */
+  const S = {
+    key: null, tid: '', base: '', device: '', seq: 0, startedAt: 0, everOnline: false,
+    clients: [], status: 'off', listeners: new Set(), connListeners: new Set(),
+    devices: {}, hbTimer: 0, pruneTimer: 0, retryTimer: 0, connecting: false, goneText: ''
+  };
+  async function derive(code) {
+    const te = new TextEncoder();
+    const base = await crypto.subtle.importKey('raw', te.encode(code), 'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('mordsraetsel2/team-code'), iterations: 150000 }, base, 384));
+    const key = await crypto.subtle.importKey('raw', bits.slice(0, 32), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+    const tid = Array.from(bits.slice(32, 40), (b) => b.toString(16).padStart(2, '0')).join('');
+    return { key: key, tid: tid };
+  }
+  async function seal(obj, rest) {
+    const iv = randBytes(12);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: new TextEncoder().encode(rest) }, S.key, new TextEncoder().encode(JSON.stringify(obj))));
+    const out = new Uint8Array(12 + ct.length);
+    out.set(iv);
+    out.set(ct, 12);
+    return b64(out);
+  }
+  async function unseal(text, rest) {
+    try {
+      const bytes = unb64(text);
+      if (bytes.length < 12 + 16 + 2) return null;
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12), additionalData: new TextEncoder().encode(rest) }, S.key, bytes.slice(12));
+      const obj = JSON.parse(new TextDecoder().decode(pt));
+      return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : null;
+    } catch (e) { return null; }
+  }
+
+  /* ================================================================= status */
+  let changeTimer = 0;
+  function emitChange() {
+    clearTimeout(changeTimer);
+    changeTimer = setTimeout(() => {
+      S.listeners.forEach((fn) => { try { fn(); } catch (e) { /* */ } });
+      updateChips();
+      if (MR.Store && MR.Store.emit) MR.Store.emit('status');
+    }, 60);
+  }
+  const anyConnected = () => S.clients.some((c) => c.connected);
+  function updateStatus() {
+    const on = anyConnected();
+    if (on) S.everOnline = true;
+    const st = on ? 'online' : (navigator.onLine === false || S.everOnline || Date.now() - S.startedAt > 12000) ? 'offline' : 'connecting';
+    if (S.status !== st) {
+      S.status = st;
+      S.connListeners.forEach((fn) => { try { fn(on); } catch (e) { /* */ } });
+      emitChange();
+    }
+  }
+  function onlineDevices() {
+    const now = Date.now();
+    return 1 + Object.keys(S.devices).filter((d) => now - S.devices[d].seen < DEVICE_STALE_MS).length;
+  }
+  Team.active = () => !!S.key;
+  Team.status = () => (S.key ? S.status : 'off');
+  Team.devicesOnline = onlineDevices;
+  Team.statusText = () => {
+    if (!S.key || S.status === 'connecting') return 'Team wird verbunden …';
+    if (S.status !== 'online') return 'Team offline – wird später abgeglichen';
+    const n = onlineDevices();
+    return 'Team verbunden · ' + n + (n === 1 ? ' Gerät online' : ' Geräte online');
+  };
+  Team.onChange = (fn) => { S.listeners.add(fn); return () => S.listeners.delete(fn); };
+  function chipClass() { return 'team-chip is-' + (S.key ? S.status : 'connecting'); }
+  function updateChips() {
+    document.querySelectorAll('[data-team-status]').forEach((el) => { el.textContent = Team.statusText(); el.className = chipClass(); });
+    document.querySelectorAll('[data-team-alone]').forEach((el) => { el.hidden = !(S.status === 'online' && onlineDevices() === 1); });
+  }
+
+  /* ================================================================= transport */
+  let mqttP = null;
+  function loadMqtt() {
+    if (window.mqtt && typeof window.mqtt.connect === 'function') return Promise.resolve(window.mqtt);
+    if (mqttP) return mqttP;
+    mqttP = new Promise((resolve, reject) => {
+      let i = 0;
+      const next = () => {
+        if (i >= MQTT_SRC.length) { mqttP = null; reject(new Error('mqtt.js nicht erreichbar')); return; }
+        const s = document.createElement('script');
+        s.src = MQTT_SRC[i++];
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.integrity = MQTT_SRI;
+        s.onload = () => (window.mqtt && typeof window.mqtt.connect === 'function' ? resolve(window.mqtt) : next());
+        s.onerror = () => { s.remove(); next(); };
+        document.head.appendChild(s);
+      };
+      next();
+    });
+    return mqttP;
+  }
+  async function pub(rest, obj, opts, only) {
+    if (!S.key) return false;
+    const text = await seal(obj, rest);
+    const targets = (only ? [only] : S.clients).filter((c) => c.connected);
+    targets.forEach((c) => { try { c.publish(S.base + rest, text, { qos: opts.qos || 0, retain: !!opts.retain }); } catch (e) { /* */ } });
+    return targets;
+  }
+  // one message reaches us twice (two brokers) and retained ones again after a reconnect:
+  // the random IV at the start of every payload identifies it
+  const seen = new Map();
+  function onRaw(client, topic, payload, packet) {
+    if (topic.indexOf(S.base) !== 0) return;
+    const rest = topic.slice(S.base.length);
+    let text = '';
+    try { text = payload && payload.length ? payload.toString() : ''; } catch (e) { return; }
+    if (!text || text.length > MAX_TEXT) return;               // empty retained = cleared by someone: ignore
+    const retained = !!(packet && packet.retain);
+    const isDb = rest.indexOf('db/') === 0;
+    if (isDb) DBX.activity(client);
+    const key = text.slice(0, 16) + ':' + text.length;
+    const known = seen.get(key);
+    if (known) {
+      if (retained && isDb) { if (known.v) client.__have[rest.slice(3)] = known.v; else known.by.push(client); }
+      return;
+    }
+    const entry = { v: null, by: retained && isDb ? [client] : [] };
+    seen.set(key, entry);
+    if (seen.size > 5000) { const it = seen.keys(); for (let i = 0; i < 1500; i++) seen.delete(it.next().value); }
+    unseal(text, rest).then((obj) => {
+      if (!obj || obj.v !== 1) return;
+      const parts = rest.split('/');
+      if (parts[0] === 'db' && parts.length === 3) DBX.receive(parts[1], parts[2], obj, entry);
+      else if (parts[0] === 'dev' && parts.length === 2) receiveDevice(parts[1], obj, retained);
+      else if (parts[0] === 'ev' && parts.length === 3) Rooms.event(parts[1], parts[2], obj);
+    });
+  }
+  async function connect() {
+    if (S.connecting || S.clients.length) return;
+    S.connecting = true;
+    let mqtt;
+    try { mqtt = await loadMqtt(); }
+    catch (e) {
+      S.connecting = false;
+      updateStatus();
+      clearTimeout(S.retryTimer);
+      S.retryTimer = setTimeout(connect, 30000);
+      return;
+    }
+    const willFor = () => seal({ v: 1, device: S.device, gone: true, at: 0 }, 'dev/' + S.device);
+    const will = await willFor();
+    S.goneText = await willFor();
+    BROKERS.forEach((url) => {
+      const c = mqtt.connect(url, {
+        clientId: 'mr2_' + rid(), clean: true, keepalive: 30, connectTimeout: 8000, reconnectPeriod: 2000, protocolVersion: 4,
+        will: { topic: S.base + 'dev/' + S.device, payload: will, qos: 1, retain: true }
+      });
+      c.__have = {};
+      c.on('connect', () => {
+        c.options.reconnectPeriod = 2000;
+        c.__have = {};
+        c.subscribe(S.base + '#', { qos: 1 }, (err) => {
+          if (err) return;
+          publishPresence(c);
+          DBX.brokerReady(c);
+        });
+        updateStatus();
+      });
+      c.on('message', (topic, payload, packet) => onRaw(c, topic, payload, packet));
+      c.on('close', () => {
+        // back off while a broker stays unreachable (2 s … 30 s); a fresh last will for the next attempt
+        c.options.reconnectPeriod = Math.min(30000, Math.round((c.options.reconnectPeriod || 2000) * 1.6));
+        willFor().then((p) => { if (c.options.will) c.options.will.payload = p; });
+        updateStatus();
+      });
+      c.on('offline', updateStatus);
+      c.on('error', () => { /* reconnect handles it */ });
+      S.clients.push(c);
+    });
+    S.connecting = false;
+    clearInterval(S.pruneTimer);
+    S.pruneTimer = setInterval(prune, 2000);
+    scheduleHeartbeat();
+    updateStatus();
+  }
+  function wake() {
+    if (!S.key) return;
+    if (!S.clients.length) { connect(); return; }
+    S.clients.forEach((c) => { if (!c.connected && !c.reconnecting) { try { c.options.reconnectPeriod = 2000; c.reconnect(); } catch (e) { /* */ } } });
+    publishPresence();
+    updateStatus();
+  }
+
+  /* ================================================================= device presence */
+  function scheduleHeartbeat() {
+    clearTimeout(S.hbTimer);
+    S.hbTimer = setTimeout(() => { publishPresence(); scheduleHeartbeat(); }, Object.keys(Rooms.joined).length ? HB_ROOM_MS : HB_IDLE_MS);
+  }
+  function publishPresence(only) {
+    if (!S.key) return Promise.resolve(false);
+    const rooms = {};
+    Object.keys(Rooms.joined).forEach((name) => { const r = Rooms.joined[name]; rooms[name] = { peer: r.peer, p: r.presence, u: r.updatedAt }; });
+    return pub('dev/' + S.device, { v: 1, device: S.device, at: Date.now(), seq: ++S.seq, rooms: rooms }, { qos: 1, retain: true }, only);
+  }
+  function cleanRooms(r) {
+    const out = {};
+    if (!r || typeof r !== 'object') return out;
+    Object.keys(r).slice(0, 8).forEach((name) => {
+      const e = r[name];
+      if (!ROOM_RE.test(name) || !e || typeof e !== 'object' || typeof e.peer !== 'string' || !ID_RE.test(e.peer)) return;
+      const p = e.p && typeof e.p === 'object' && !Array.isArray(e.p) ? e.p : {};
+      if (JSON.stringify(p).length > MAX_PRESENCE) return;
+      out[name] = { peer: e.peer, p: p, u: typeof e.u === 'number' && isFinite(e.u) ? e.u : 0 };
+    });
+    return out;
+  }
+  function receiveDevice(dev, obj, retained) {
+    if (!ID_RE.test(dev) || obj.device !== dev || dev === S.device) return;
+    const now = Date.now();
+    if (obj.gone === true) { if (S.devices[dev]) { delete S.devices[dev]; Rooms.sync(); emitChange(); } return; }
+    const at = typeof obj.at === 'number' && isFinite(obj.at) ? obj.at : 0;
+    if (retained && now - at > DEVICE_STALE_MS) return;          // leftover of a device that is long gone
+    const seq = typeof obj.seq === 'number' && isFinite(obj.seq) ? obj.seq : 0;
+    const cur = S.devices[dev];
+    if (cur && seq < cur.seq && at <= cur.at) return;            // an older heartbeat overtaken by a newer one
+    const fresh = !cur;
+    S.devices[dev] = { at: at, seq: seq, seen: retained ? Math.min(now, at) : now, rooms: cleanRooms(obj.rooms) };
+    Rooms.sync();
+    if (fresh) emitChange();
+  }
+  function prune() {
+    const now = Date.now();
+    let gone = false;
+    Object.keys(S.devices).forEach((d) => { if (now - S.devices[d].seen > DEVICE_STALE_MS) { delete S.devices[d]; gone = true; } });
+    Rooms.sync();
+    if (gone) emitChange();
+  }
+
+  /* ================================================================= room adapter (Live-Duell) */
+  const Rooms = {
+    joined: {},
+    join(name) {
+      if (!ROOM_RE.test(String(name))) return Promise.reject({ code: 'invalid_argument', message: 'name' });
+      if (Rooms.joined[name]) return Promise.resolve(Rooms.joined[name].api);
+      const R = { name: name, peer: 'k' + rid(), presence: {}, updatedAt: Date.now(), topics: {}, handlers: new Set(), last: {} };
+      R.api = Object.freeze({
+        name: name,
+        emit(topic, data) {
+          if (!TOPIC_RE.test(String(topic))) return Promise.reject({ code: 'invalid_argument', message: 'topic' });
+          let json;
+          try { json = JSON.stringify(data === undefined ? null : data); } catch (e) { return Promise.reject({ code: 'invalid_argument' }); }
+          if (json.length > MAX_PRESENCE) return Promise.reject({ code: 'invalid_argument', message: 'too large' });
+          const copy = JSON.parse(json);
+          pub('ev/' + name + '/' + topic, { v: 1, device: S.device, peer: R.peer, data: copy }, { qos: 0 });
+          Rooms.deliver(R, topic, copy, R.peer, true);
+          return Promise.resolve();
+        },
+        on(topic, handler) { (R.topics[topic] = R.topics[topic] || new Set()).add(handler); return () => R.topics[topic].delete(handler); },
+        presence(patch) {
+          const next = Object.assign({}, R.presence);
+          Object.keys(patch || {}).forEach((k) => { if (patch[k] === null) delete next[k]; else next[k] = clone(patch[k]); });
+          if (JSON.stringify(next).length > MAX_PRESENCE) return Promise.reject({ code: 'invalid_argument', message: 'presence too large' });
+          R.presence = next;
+          R.updatedAt = Date.now();
+          publishPresence();
+          Rooms.sync();
+          return Promise.resolve();
+        },
+        peers: () => Rooms.peersOf(R),
+        onPeers(handler) {
+          R.handlers.add(handler);
+          setTimeout(() => { if (R.handlers.has(handler)) { const l = Rooms.peersOf(R); handler({ peers: l, joined: l, left: [], updated: [] }); } }, 0);
+          return () => R.handlers.delete(handler);
+        },
+        connected: anyConnected,
+        onConnection(handler) {
+          S.connListeners.add(handler);
+          setTimeout(() => { try { handler(anyConnected()); } catch (e) { /* */ } }, 0);
+          return () => S.connListeners.delete(handler);
+        },
+        leave() {
+          if (Rooms.joined[name] === R) delete Rooms.joined[name];
+          R.handlers.clear();
+          publishPresence();
+          scheduleHeartbeat();
+          return Promise.resolve();
+        }
+      });
+      Rooms.joined[name] = R;
+      Rooms.peersOf(R).forEach((p) => { R.last[p.peer] = { obj: p, key: stable(p.presence) }; });
+      publishPresence();
+      scheduleHeartbeat();
+      return Promise.resolve(R.api);
+    },
+    peerObj(peer, presence, updatedAt, me) {
+      return Object.freeze({ peer: peer, by: null, isMe: me, sameTab: me, kind: 'viewer', guest: false, presence: Object.freeze(clone(presence) || {}), updatedAt: updatedAt });
+    },
+    peersOf(R) {
+      const now = Date.now();
+      const list = [Rooms.peerObj(R.peer, R.presence, R.updatedAt, true)];
+      Object.keys(S.devices).forEach((d) => {
+        const dv = S.devices[d], e = dv.rooms[R.name];
+        if (e && now - dv.seen < PEER_STALE_MS) list.push(Rooms.peerObj(e.peer, e.p, e.u || dv.at, false));
+      });
+      return list;
+    },
+    /** recompute every joined room and tell its listeners who joined, left or changed */
+    sync() {
+      Object.keys(Rooms.joined).forEach((name) => {
+        const R = Rooms.joined[name];
+        const list = Rooms.peersOf(R), now = {};
+        const joined = [], updated = [], left = [];
+        list.forEach((p) => {
+          const key = stable(p.presence);
+          now[p.peer] = { obj: p, key: key };
+          if (!R.last[p.peer]) joined.push(p);
+          else if (R.last[p.peer].key !== key) updated.push(p);
+        });
+        Object.keys(R.last).forEach((peer) => { if (!now[peer]) left.push(R.last[peer].obj); });
+        R.last = now;
+        if (!joined.length && !updated.length && !left.length) return;
+        const ch = { peers: list, joined: joined, left: left, updated: updated };
+        R.handlers.forEach((h) => { try { h(ch); } catch (e) { console.error(e); } });
+      });
+    },
+    deliver(R, topic, data, peer, me) {
+      const hs = R.topics[topic];
+      if (!hs) return;
+      const msg = Object.freeze({ topic: topic, data: data, peer: peer, by: null, isMe: me, sameTab: me, kind: 'viewer', guest: false });
+      hs.forEach((h) => { try { h(msg); } catch (e) { console.error(e); } });
+    },
+    event(name, topic, obj) {
+      const R = Rooms.joined[name];
+      if (!R || !TOPIC_RE.test(topic) || obj.device === S.device || typeof obj.peer !== 'string' || !ID_RE.test(obj.peer)) return;
+      Rooms.deliver(R, topic, clone(obj.data === undefined ? null : obj.data), obj.peer, false);
+    }
+  };
+  const RoomNS = Object.freeze({
+    join: (name) => Rooms.join(name),
+    connected: anyConnected,
+    onConnection(handler) { S.connListeners.add(handler); setTimeout(() => handler(anyConnected()), 0); return () => S.connListeners.delete(handler); }
+  });
+
+  /* ================================================================= db adapter */
+  const validPath = (path) => {
+    if (typeof path !== 'string') return false;
+    const p = path.split('/');
+    return p.length === 2 && COLLECTIONS.indexOf(p[0]) >= 0 && ID_RE.test(p[1]);
+  };
+  const validEntry = (e) => !!e && typeof e.lamport === 'number' && isFinite(e.lamport) && e.lamport >= 0 && e.lamport < 1e12 &&
+    typeof e.device === 'string' && ID_RE.test(e.device) && (e.data === null || (typeof e.data === 'object' && !Array.isArray(e.data)));
+  /** results keep the best time and stars, whoever wrote last (same rule as the Store) */
+  function bestResult(a, b) {
+    const pick = b.bestMs && (!a.bestMs || b.bestMs < a.bestMs) ? b : a;
+    const out = Object.assign({}, pick);
+    out.stars = Math.max(Number(a.stars) || 0, Number(b.stars) || 0);
+    out.solves = Math.max(Number(a.solves) || 0, Number(b.solves) || 0);
+    out.solvedAt = Math.max(Number(a.solvedAt) || 0, Number(b.solvedAt) || 0);
+    const days = new Set([].concat(Array.isArray(a.dailyAt) ? a.dailyAt : [], Array.isArray(b.dailyAt) ? b.dailyAt : []).filter((x) => typeof x === 'string'));
+    if (days.size) out.dailyAt = Array.from(days).sort().slice(-400);
+    if (a.coop || b.coop) {
+      out.coop = true;
+      out.coopBestMs = Math.min(a.coop ? Number(a.coopBestMs) || Infinity : Infinity, b.coop ? Number(b.coopBestMs) || Infinity : Infinity);
+      out.coopWith = Array.from(new Set([].concat(Array.isArray(a.coopWith) ? a.coopWith : [], Array.isArray(b.coopWith) ? b.coopWith : []))).slice(0, 8);
+      out.coopAt = Math.max(Number(a.coopAt) || 0, Number(b.coopAt) || 0);
+    }
+    return out;
+  }
+  const DBX = {
+    docs: {}, clock: 0, settled: false, waiters: [], colListeners: {}, docListeners: {}, fireTimers: {}, offlineTimer: 0, api: null,
+    init() {
+      const raw = U.ls.get('teamdb', null);
+      if (raw && raw.tid === S.tid && raw.docs && typeof raw.docs === 'object') {
+        Object.keys(raw.docs).forEach((path) => { const e = raw.docs[path]; if (validPath(path) && validEntry(e)) DBX.docs[path] = { lamport: e.lamport, device: e.device, data: e.data }; });
+        DBX.clock = Math.max(0, Math.floor(Number(raw.clock) || 0));
+      }
+      // offline-first: without any broker the local copy counts as the truth after a moment
+      DBX.offlineTimer = setTimeout(() => DBX.settle(), navigator.onLine === false ? 600 : 8000);
+      DBX.makeApi();
+    },
+    persist: null,
+    save() { U.ls.set('teamdb', { tid: S.tid, clock: DBX.clock, docs: DBX.docs }); },
+    whenSettled() { return DBX.settled ? Promise.resolve() : new Promise((res) => DBX.waiters.push(res)); },
+    settle() {
+      clearTimeout(DBX.offlineTimer);
+      if (DBX.settled) return;
+      DBX.settled = true;
+      Object.keys(DBX.colListeners).forEach(DBX.fire);
+      Object.keys(DBX.docListeners).forEach(DBX.fireDoc);
+      DBX.waiters.splice(0).forEach((res) => res());
+    },
+    /** a broker has (re)subscribed: wait until its retained docs stop arriving, then fill its gaps */
+    brokerReady(c) {
+      clearTimeout(c.__quiet);
+      clearTimeout(c.__max);
+      c.__done = () => {
+        clearTimeout(c.__quiet);
+        clearTimeout(c.__max);
+        c.__quiet = c.__max = 0;
+        DBX.settle();
+        DBX.pushNewer(c);
+      };
+      c.__quiet = setTimeout(c.__done, SETTLE_QUIET_MS);
+      c.__max = setTimeout(c.__done, SETTLE_MAX_MS);
+    },
+    activity(c) {
+      if (!c.__quiet) return;
+      clearTimeout(c.__quiet);
+      c.__quiet = setTimeout(c.__done, SETTLE_QUIET_MS);
+    },
+    pushNewer(c) {
+      Object.keys(DBX.docs).forEach((path) => {
+        const e = DBX.docs[path], have = c.__have[path];
+        if (!have || newer(e, have)) DBX.publish(path, e, c);
+      });
+    },
+    publish(path, e, only) {
+      pub('db/' + path, { v: 1, lamport: e.lamport, device: e.device, data: e.data }, { qos: 1, retain: true }, only)
+        .then((targets) => { (targets || []).forEach((c) => { c.__have[path] = e; }); });
+    },
+    write(path, data) {
+      DBX.clock += 1;
+      const e = { lamport: DBX.clock, device: S.device, data: data === null ? null : clone(data) };
+      DBX.docs[path] = e;
+      DBX.persist();
+      DBX.notify(path);
+      DBX.publish(path, e);
+    },
+    receive(col, id, obj, entry) {
+      if (COLLECTIONS.indexOf(col) < 0 || !ID_RE.test(id) || !validEntry(obj)) return;
+      const path = col + '/' + id;
+      const inc = { lamport: Math.floor(obj.lamport), device: obj.device, data: obj.data };
+      entry.v = inc;
+      entry.by.forEach((c) => { c.__have[path] = inc; });
+      if (inc.lamport > DBX.clock) DBX.clock = inc.lamport;
+      const cur = DBX.docs[path];
+      const win = newer(inc, cur) ? inc : cur;
+      if (col === 'results' && cur && cur.data && inc.data) {
+        const merged = bestResult(cur.data, inc.data);
+        if (stable(merged) !== stable(win.data)) { DBX.write(path, merged); return; }   // both devices end on the best result
+      }
+      if (win === cur) return;
+      DBX.docs[path] = win;
+      DBX.persist();
+      DBX.notify(path);
+    },
+    notify(path) {
+      const col = path.split('/')[0];
+      clearTimeout(DBX.fireTimers[col]);
+      DBX.fireTimers[col] = setTimeout(() => DBX.fire(col), 40);
+      if (DBX.docListeners[path]) setTimeout(() => DBX.fireDoc(path), 0);
+    },
+    meta: () => ({ fromCache: !DBX.settled, hasPendingWrites: false }),
+    docSnap(path) {
+      const e = DBX.docs[path];
+      const has = !!(e && e.data);
+      return { id: path.split('/')[1], exists: has, data: () => (has ? clone(e.data) : undefined), metadata: DBX.meta() };
+    },
+    colSnap(col, filters) {
+      const pre = col + '/';
+      const docs = Object.keys(DBX.docs).filter((p) => p.indexOf(pre) === 0 && DBX.docs[p].data).sort().map((p) => DBX.docSnap(p))
+        .filter((d) => (filters || []).every((f) => { const v = d.data()[f[0]]; return f[1] === '==' ? v === f[2] : f[1] === '!=' ? v !== f[2] : true; }));
+      return { docs: docs, size: docs.length, empty: !docs.length, metadata: DBX.meta(), docChanges: () => docs.map((d, i) => ({ type: 'added', doc: d, oldIndex: -1, newIndex: i })) };
+    },
+    fire(col) { (DBX.colListeners[col] || new Set()).forEach((l) => { try { l.next(DBX.colSnap(col, l.filters)); } catch (e) { console.error(e); } }); },
+    fireDoc(path) { (DBX.docListeners[path] || new Set()).forEach((fn) => { try { fn(DBX.docSnap(path)); } catch (e) { console.error(e); } }); },
+    makeApi() {
+      const docRef = (path) => {
+        if (!validPath(path)) throw { code: 'invalid_argument', message: 'path' };
+        return {
+          id: path.split('/')[1], path: path,
+          get: () => DBX.whenSettled().then(() => DBX.docSnap(path)),
+          set(d) { if (!d || typeof d !== 'object') return Promise.reject({ code: 'invalid_argument' }); DBX.write(path, d); return Promise.resolve(); },
+          update(d) {
+            const cur = DBX.docs[path];
+            if (!cur || !cur.data) return Promise.reject({ code: 'invalid_argument', message: 'missing' });
+            DBX.write(path, Object.assign({}, cur.data, d || {}));
+            return Promise.resolve();
+          },
+          delete() { if (DBX.docs[path] || !DBX.settled) DBX.write(path, null); return Promise.resolve(); },
+          onSnapshot(next) {
+            const set = DBX.docListeners[path] = DBX.docListeners[path] || new Set();
+            set.add(next);
+            setTimeout(() => { if (set.has(next)) next(DBX.docSnap(path)); }, 0);
+            return () => set.delete(next);
+          }
+        };
+      };
+      const collRef = (col, filters) => {
+        if (COLLECTIONS.indexOf(col) < 0) throw { code: 'invalid_argument', message: 'collection' };
+        return {
+          path: col,
+          doc: (id) => docRef(col + '/' + (id || rid())),
+          add: (d) => { const r = docRef(col + '/' + rid()); return r.set(d).then(() => r); },
+          where: (f, op, v) => collRef(col, filters.concat([[f, op, v]])),
+          orderBy() { return this; },
+          limit() { return this; },
+          get: () => DBX.whenSettled().then(() => DBX.colSnap(col, filters)),
+          onSnapshot(next) {
+            const l = { next: next, filters: filters };
+            const set = DBX.colListeners[col] = DBX.colListeners[col] || new Set();
+            set.add(l);
+            setTimeout(() => { if (set.has(l)) next(DBX.colSnap(col, filters)); }, 0);
+            return () => set.delete(l);
+          }
+        };
+      };
+      DBX.api = Object.freeze({ doc: docRef, collection: (col) => collRef(col, []) });
+    }
+  };
+  DBX.persist = U.debounce(() => DBX.save(), 300);
+
+  /* ================================================================= runtime */
+  let startP = null;
+  function start() {
+    if (startP) return startP;
+    startP = (async () => {
+      const t = Team.available() ? loadTeam() : null;
+      if (!t) throw new Error('kein Team');
+      S.startedAt = Date.now();
+      const d = await derive(t.code);
+      S.key = d.key;
+      S.tid = d.tid;
+      S.base = ROOT + d.tid + '/';
+      let dev = U.ls.get('teamdevice', null);
+      if (typeof dev !== 'string' || !/^d[a-z0-9]{6,20}$/.test(dev)) { dev = 'd' + rid(); U.ls.set('teamdevice', dev); }
+      S.device = dev;
+      S.status = 'connecting';
+      DBX.init();
+      connect();
+      window.addEventListener('online', wake);
+      window.addEventListener('offline', updateStatus);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
+      window.addEventListener('pagehide', () => {
+        DBX.save();
+        // say goodbye right away (the brokers' last will covers a crash)
+        S.clients.forEach((c) => { if (c.connected && S.goneText) { try { c.publish(S.base + 'dev/' + S.device, S.goneText, { qos: 0, retain: true }); } catch (e) { /* */ } } });
+      });
+      setInterval(updateStatus, 3000);
+      emitChange();
+      return true;
+    })();
+    return startP;
+  }
+  const TeamRuntime = Object.freeze({
+    use(name) {
+      if (name !== 'db' && name !== 'room') return Promise.resolve(null);
+      return start().then(() => (name === 'db' ? DBX.api : RoomNS), () => null);
+    }
+  });
+  /** what the Store and the duel talk to: the claude runtime, the team, or nothing (device only) */
+  MR.runtime = () => (hasClaude() ? window.claude : Team.inTeam() ? TeamRuntime : null);
+  Team.debug = { state: S, db: DBX, rooms: Rooms, pause() { S.clients.forEach((c) => { try { c.end(true); } catch (e) { /* */ } }); S.clients = []; updateStatus(); }, resume: () => connect() };
+
+  /* ================================================================= UI */
+  function activate(code, note) {
+    U.ls.set('team', { code: code, since: Date.now() });
+    U.ls.remove('teamdb');
+    U.ls.set('teamnote', note);
+    try { history.replaceState(null, '', location.pathname + location.search + '#start'); } catch (e) { /* */ }
+    location.reload();
+  }
+  function linkBox(link) {
+    return '<div class="team-link"><input class="input" readonly value="' + U.esc(link) + '" aria-label="Einladungslink" data-team-linkfield>' +
+      '<button type="button" class="btn" data-team-copy>' + ICON_LINK + 'Kopieren</button></div>';
+  }
+  async function copy(text, field) {
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); U.toast('Link kopiert.', 'ok'); return; } } catch (e) { /* fall back */ }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) { /* */ }
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) { U.toast('Link kopiert.', 'ok'); return; }
+    if (field) { field.focus(); field.select(); }
+    U.toast('Kopieren ging nicht – bitte den Link markieren und kopieren.', null, 3600);
+  }
+  Team.ui = {
+    create() {
+      const code = Team.newCode(), link = linkFor(code);
+      MR.UI.modal({
+        cls: 'modal team-modal', label: 'Team gründen',
+        html: '<p class="eyebrow">Zusammen spielen</p><h2>Euer Team-Code</h2>' +
+          '<p class="team-code">' + U.esc(pretty(code)) + '</p>' +
+          '<p>Öffnet auf dem zweiten Gerät diesen Link – oder tippt dort unter „Team beitreten“ den Code ein.</p>' + linkBox(link) +
+          '<p class="note">Profile und Ergebnisse dieses Geräts kommen ins Team. ' + U.esc(PRIVACY) + '</p>' +
+          '<div class="modal-actions"><button class="btn" data-close>Abbrechen</button><button class="btn btn-primary" data-team-go>Team starten</button></div>',
+        mount(el) {
+          el.addEventListener('click', (ev) => {
+            if (ev.target.closest('[data-team-copy]')) copy(link, el.querySelector('[data-team-linkfield]'));
+            else if (ev.target.closest('[data-team-go]')) activate(code, 'created');
+          });
+        }
+      });
+    },
+    join(prefill) {
+      MR.UI.modal({
+        cls: 'modal team-modal', label: 'Team beitreten',
+        html: '<p class="eyebrow">Zusammen spielen</p><h2>Team beitreten</h2><p>Gib den Team-Code vom anderen Gerät ein.</p>' +
+          '<div class="field"><label for="team-code-in">Team-Code</label><input class="input team-input" id="team-code-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MORD-XXXX-XXXX" maxlength="24" value="' + U.esc(prefill || '') + '"></div>' +
+          '<p class="team-err" role="alert" hidden></p>' +
+          '<p class="note">Profile und Ergebnisse dieses Geräts werden mit dem Team zusammengeführt. ' + U.esc(PRIVACY) + '</p>' +
+          '<div class="modal-actions"><button class="btn" data-close>Abbrechen</button><button class="btn btn-primary" data-team-go>Beitreten</button></div>',
+        mount(el) {
+          const inp = el.querySelector('#team-code-in'), err = el.querySelector('.team-err');
+          const go = () => {
+            const code = normalize(inp.value);
+            if (!code) { err.textContent = 'Das ist kein gültiger Code. Er sieht so aus: MORD-7K2Q-X9PA (ohne 0, 1, I, L und O).'; err.hidden = false; inp.focus(); return; }
+            if (code === Team.code()) { U.toast('Dieses Gerät ist schon in diesem Team.', 'ok'); MR.UI.closeAll(); return; }
+            activate(code, 'joined');
+          };
+          el.addEventListener('click', (ev) => { if (ev.target.closest('[data-team-go]')) go(); });
+          inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } });
+          inp.addEventListener('input', () => { err.hidden = true; });
+          setTimeout(() => { try { inp.focus(); } catch (e) { /* */ } }, 30);
+        }
+      });
+    },
+    /** "…/#team-MORD7K2QX9PA" was opened */
+    offer(code) {
+      const cur = Team.code();
+      if (cur === code) { U.toast('Dieses Gerät ist schon im Team ' + pretty(code) + '.', 'ok', 3000); return false; }
+      MR.UI.modal({
+        cls: 'modal team-modal', label: 'Team beitreten',
+        html: '<p class="eyebrow">Zusammen spielen</p><h2>Team ' + U.esc(pretty(code)) + ' beitreten?</h2>' +
+          '<p style="margin-top:10px">' + (cur ? 'Dieses Gerät ist gerade im Team ' + U.esc(pretty(cur)) + ' und wechselt dann. ' : '') +
+          'Profile und Ergebnisse werden geteilt, und ihr könnt Fälle gemeinsam lösen.</p>' +
+          '<p class="note">' + U.esc(PRIVACY) + '</p>' +
+          '<div class="modal-actions"><button class="btn" data-close>Nein</button><button class="btn btn-primary" data-team-go>Beitreten</button></div>',
+        mount(el) { el.addEventListener('click', (ev) => { if (ev.target.closest('[data-team-go]')) activate(code, 'joined'); }); }
+      });
+      return true;
+    },
+    leave() {
+      MR.UI.confirm({ title: 'Team verlassen?', text: 'Dieses Gerät gleicht dann nicht mehr mit dem Team ab. Profile und Ergebnisse bleiben hier gespeichert.', yes: 'Team verlassen', no: 'Abbrechen', danger: true }).then((ok) => {
+        if (!ok) return;
+        S.clients.forEach((c) => { try { if (c.connected && S.goneText) c.publish(S.base + 'dev/' + S.device, S.goneText, { qos: 0, retain: true }); c.end(false); } catch (e) { /* */ } });
+        U.ls.remove('team');
+        U.ls.remove('teamdb');
+        try { history.replaceState(null, '', location.pathname + location.search + '#optionen'); } catch (e) { /* */ }
+        setTimeout(() => location.reload(), 150);
+      });
+    },
+    copyLink(btn) { const box = btn && btn.closest('.team-card, .team-modal, .opt-section'); copy(Team.link(), box && box.querySelector('[data-team-linkfield]')); },
+    act(name, btn) {
+      if (name === 'create') Team.ui.create();
+      else if (name === 'join') Team.ui.join('');
+      else if (name === 'copy') Team.ui.copyLink(btn);
+      else if (name === 'leave') Team.ui.leave();
+      else if (name === 'manage') MR.go('#optionen');
+    },
+    /** after the reload that activated a team */
+    afterBoot() {
+      const note = U.ls.get('teamnote', null);
+      if (!note) return;
+      U.ls.remove('teamnote');
+      if (!Team.inTeam()) return;
+      U.toast(note === 'created' ? 'Team ' + pretty(Team.code()) + ' ist aktiv. Öffnet den Link jetzt auf dem zweiten Gerät.' : 'Team beigetreten – Profile und Ergebnisse werden abgeglichen.', 'ok', 4200);
+    }
+  };
+
+  Team.chipHtml = () => (Team.inTeam() ? '<span class="' + chipClass() + '" data-team-status>' + U.esc(Team.statusText()) + '</span>' : '');
+  Team.ctaHtml = () => '<div class="team-actions"><button type="button" class="btn btn-primary" data-team-act="create">' + U.icon('plus') + 'Team gründen</button>' +
+    '<button type="button" class="btn" data-team-act="join">' + U.icon('users') + 'Team beitreten</button></div><p class="note">' + U.esc(PRIVACY) + '</p>';
+
+  /** the "Zusammen spielen" card: compact on the start screen, complete in the options */
+  Team.cardHtml = function (where) {
+    if (!Team.available()) return '';
+    const full = where === 'options';
+    const code = Team.code();
+    const head = '<h3 class="team-title">' + U.icon('users') + 'Zusammen spielen</h3>';
+    if (!code) {
+      return '<section class="team-card' + (full ? ' team-full' : '') + '">' + head +
+        '<p>Zwei Geräte, dieselben Detektive: Profile, Ergebnisse, Fall des Tages und das Live-Duell laufen über einen Team-Code – ganz ohne Konto.</p>' +
+        '<p class="note">' + U.esc(PRIVACY) + '</p>' +
+        '<div class="team-actions"><button type="button" class="btn btn-primary" data-team-act="create">' + U.icon('plus') + 'Team gründen</button>' +
+        '<button type="button" class="btn" data-team-act="join">' + U.icon('users') + 'Team beitreten</button></div></section>';
+    }
+    const chip = '<span class="' + chipClass() + '" data-team-status>' + U.esc(Team.statusText()) + '</span>';
+    const alone = '<p class="note" data-team-alone' + (S.status === 'online' && onlineDevices() === 1 ? '' : ' hidden') + '>Noch kein zweites Gerät da – öffnet dort den Link oder gebt den Code ein.</p>';
+    if (!full) {
+      return '<section class="team-card">' + head +
+        '<p class="team-line"><b class="team-code-inline">Team ' + U.esc(pretty(code)) + '</b>' + chip + '</p>' + alone +
+        '<div class="team-actions"><button type="button" class="btn btn-small" data-team-act="copy">' + ICON_LINK + 'Link kopieren</button>' +
+        '<button type="button" class="btn btn-small btn-ghost" data-team-act="manage">Verwalten</button></div></section>';
+    }
+    return '<section class="team-card team-full">' + head +
+      '<p class="team-line"><span>Team-Code</span><b class="team-code-inline">' + U.esc(pretty(code)) + '</b>' + chip + '</p>' + alone +
+      '<p>Einladungslink für das zweite Gerät:</p>' + linkBox(Team.link()) +
+      '<p class="note">' + U.esc(PRIVACY) + '</p>' +
+      '<div class="team-actions"><button type="button" class="btn btn-small" data-team-act="leave">' + U.icon('close') + 'Team verlassen</button></div></section>';
+  };
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.team-card [data-team-copy]');
+    if (b) { ev.preventDefault(); Team.ui.copyLink(b); }
+  });
+})();
+
+</script>
+<script>
 /* ui/store.js */
 /*
  * store.js — profiles, results, saves, settings.
@@ -6585,7 +7499,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   const MR = window.MR = window.MR || {};
   const U = MR.U;
 
-  const DEFAULT_SETTINGS = { sound: true, volume: 0.6, guides: true, labels: true, conflicts: true, anim: true, theme: 'system' };
+  const DEFAULT_SETTINGS = { sound: true, volume: 0.6, guides: true, labels: true, conflicts: true, anim: true, compete: false, theme: 'system' };
   const SAVE_DEBOUNCE_MS = 1500;
   const SHARED_TIMEOUT_MS = 10000;
 
@@ -6612,6 +7526,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       if (!v || typeof v !== 'object' || !ID_RE.test(String(v.pid || '')) || !ID_RE.test(String(v.caseId || ''))) return null;
       const out = { pid: v.pid, caseId: v.caseId, bestMs: num(v.bestMs, 864e6), stars: int(v.stars, 3), helps: int(v.helps, 1e5), mistakes: int(v.mistakes, 1e5), solvedAt: num(v.solvedAt, 1e14), solves: int(v.solves, 1e6) };
       if (Array.isArray(v.dailyAt)) { const d = v.dailyAt.filter((x) => typeof x === 'string' && DATE_RE.test(x)).slice(-400); if (d.length) out.dailyAt = d; }
+      if (v.coop === true) { out.coop = true; out.coopBestMs = num(v.coopBestMs, 864e6) || out.bestMs; out.coopWith = ids(v.coopWith); out.coopAt = num(v.coopAt, 1e14); }
       return out;
     },
     duel(v) {
@@ -6625,6 +7540,37 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     live(v) {
       if (!v || typeof v !== 'object') return null;
       return { startAt: num(v.startAt, 1e14), status: v.status === 'done' ? 'done' : 'running', at: num(v.at, 1e14), players: ids(v.players) };
+    },
+    /** coopses/<caseId>: the joint case of a case */
+    coopses(v) {
+      if (!v || typeof v !== 'object' || typeof v.sid !== 'string' || !/^[A-Za-z0-9_.-]{1,80}$/.test(v.sid) || !ID_RE.test(String(v.caseId || '')) || !ID_RE.test(String(v.by || ''))) return null;
+      return {
+        sid: v.sid, caseId: v.caseId, by: v.by, device: ID_RE.test(String(v.device || '')) ? v.device : '',
+        startAt: num(v.startAt, 1e14), at: num(v.at, 1e14), status: ['running', 'solved', 'ended'].indexOf(v.status) >= 0 ? v.status : 'ended',
+        finishedMs: v.finishedMs == null ? null : num(v.finishedMs, 864e6), solvedBy: ID_RE.test(String(v.solvedBy || '')) ? v.solvedBy : null,
+        stars: int(v.stars, 3), helps: int(v.helps, 1e5), mistakes: int(v.mistakes, 1e5), players: ids(v.players), endedBy: ID_RE.test(String(v.endedBy || '')) ? v.endedBy : null
+      };
+    },
+    /** coop/<sid>--<pid>: one participant's part of the shared board (an LWW map) */
+    coop(v) {
+      if (!v || typeof v !== 'object' || typeof v.sid !== 'string' || !/^[A-Za-z0-9_.-]{1,80}$/.test(v.sid) || !ID_RE.test(String(v.pid || '')) || !ID_RE.test(String(v.caseId || ''))) return null;
+      const map = {};
+      const KEY = /^(p:[A-Za-z0-9_-]{1,40}|m:\d{1,2},\d{1,2}|n:\d{1,2},\d{1,2}|s:[A-Za-z0-9_.-]{1,40})$/;
+      const src = v.map && typeof v.map === 'object' ? v.map : {};
+      Object.keys(src).slice(0, 600).forEach((k) => {
+        const e = src[k];
+        if (!KEY.test(k) || !Array.isArray(e) || e.length !== 3 || typeof e[1] !== 'number' || !isFinite(e[1]) || e[1] < 0 || !ID_RE.test(String(e[2] || ''))) return;
+        let val = e[0];
+        const kind = k[0];
+        if (kind === 'p') val = Array.isArray(val) && val.length === 2 && val.every((x) => typeof x === 'number' && x >= 0 && x < 20 && Math.floor(x) === x) ? [val[0], val[1]] : null;
+        else if (kind === 'm' || kind === 's') val = val ? 1 : 0;
+        else val = (Array.isArray(val) ? val : []).filter((x) => typeof x === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(x)).slice(0, 12);
+        map[k] = [val, Math.floor(e[1]), e[2]];
+      });
+      return {
+        sid: v.sid, caseId: v.caseId, pid: v.pid, device: ID_RE.test(String(v.device || '')) ? v.device : '',
+        map: map, helps: int(v.helps, 1e5), mistakes: int(v.mistakes, 1e5), at: num(v.at, 1e14)
+      };
     },
     map(obj, fn) {
       const out = {};
@@ -6665,7 +7611,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     _connect() {
       const self = this;
       let claude = null;
-      try { claude = window.claude; } catch (e) { claude = null; }
+      try { claude = MR.runtime ? MR.runtime() : window.claude; } catch (e) { claude = null; }
       if (!claude || typeof claude.use !== 'function') { this.status = 'local'; this.emit('status'); return Promise.resolve('local'); }
       return new Promise((resolve) => {
         let settled = false;
@@ -6673,6 +7619,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
         const timer = setTimeout(() => { if (self.status === 'connecting') { self.late = true; self.emit('status'); } done('timeout'); }, SHARED_TIMEOUT_MS);
         let p;
         try { p = claude.use('db'); } catch (e) { p = null; }
+        self.runtime = claude;
         Promise.resolve(p).then((db) => {
           if (!db) { clearTimeout(timer); self.status = 'local'; self.emit('status'); done('local'); return; }
           self._db = db;
@@ -6772,6 +7719,12 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       best.pid = a.pid || b.pid; best.caseId = a.caseId || b.caseId;
       const days = new Set([].concat(a.dailyAt || [], b.dailyAt || []));
       if (days.size) best.dailyAt = Array.from(days).sort().slice(-400);
+      if (a.coop || b.coop) {
+        best.coop = true;
+        best.coopBestMs = Math.min(a.coop ? a.coopBestMs || Infinity : Infinity, b.coop ? b.coopBestMs || Infinity : Infinity);
+        best.coopWith = Array.from(new Set([].concat(a.coopWith || [], b.coopWith || []))).slice(0, 8);
+        best.coopAt = Math.max(a.coopAt || 0, b.coopAt || 0);
+      } else { delete best.coop; delete best.coopBestMs; delete best.coopWith; delete best.coopAt; }
       return best;
     },
     _mergeLocalIntoRemote() {
@@ -6788,12 +7741,13 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     },
     _isBetter(a, b) {
       return (a.bestMs || Infinity) < (b.bestMs || Infinity) || (a.stars || 0) > (b.stars || 0) || (a.solves || 0) > (b.solves || 0) ||
-        (a.dailyAt || []).some((d) => (b.dailyAt || []).indexOf(d) < 0);
+        (a.dailyAt || []).some((d) => (b.dailyAt || []).indexOf(d) < 0) || (!!a.coop && (!b.coop || (a.coopBestMs || Infinity) < (b.coopBestMs || Infinity)));
     },
     _profileDoc(p) { return { name: p.name, color: p.color || U.PROFILE_COLORS[0], preset: p.preset || 0, createdAt: p.createdAt || U.now(), order: p.order || 0 }; },
     _resultDoc(r) {
       const d = { pid: r.pid, caseId: r.caseId, bestMs: r.bestMs || 0, stars: r.stars || 0, helps: r.helps || 0, mistakes: r.mistakes || 0, solvedAt: r.solvedAt || U.now(), solves: r.solves || 1 };
       if (r.dailyAt && r.dailyAt.length) d.dailyAt = r.dailyAt.slice(-400);
+      if (r.coop) { d.coop = true; d.coopBestMs = r.coopBestMs || r.bestMs || 0; d.coopWith = (r.coopWith || []).slice(0, 8); d.coopAt = r.coopAt || 0; }
       return d;
     },
 
@@ -6912,6 +7866,12 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       const days = new Set((prev && prev.dailyAt) || []);
       if (r.daily) days.add(r.daily);
       if (days.size) next.dailyAt = Array.from(days).sort().slice(-400);
+      if (r.coop || (prev && prev.coop)) {
+        next.coop = true;
+        next.coopBestMs = r.coop ? Math.min(prev && prev.coop && prev.coopBestMs ? prev.coopBestMs : Infinity, r.ms) : prev.coopBestMs;
+        next.coopWith = Array.from(new Set([].concat((prev && prev.coopWith) || [], r.coopWith || []))).filter((x) => x !== pid).slice(0, 8);
+        next.coopAt = r.coop ? U.now() : prev.coopAt || 0;
+      }
       this.results[key] = next;
       this._persistResults();
       this._write('results/' + key, this._resultDoc(next));
@@ -7063,13 +8023,24 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       this.device.lastCase = caseId;
       U.ls.set('device', this.device);
     },
+    /** a shared db that this device may write to (claude db or a team) */
+    shared() { return !!this._db && this.status === 'shared' && !this.readOnlyShared; },
+    db() { return this.shared() ? this._db : null; },
+    write(path, data) { this._write(path, data); },
+    deviceId() {
+      let id = U.ls.get('deviceid', null);
+      if (typeof id !== 'string' || !/^v[a-z0-9]{6,20}$/.test(id)) { id = 'v' + Math.random().toString(36).slice(2, 12); U.ls.set('deviceid', id); }
+      return id;
+    },
     statusText() {
+      if (MR.Team && MR.Team.active && MR.Team.active() && this.runtime && this.runtime !== window.claude) return MR.Team.statusText();
       if (this.status === 'connecting') return this.late ? 'Gemeinsamer Speicher antwortet noch nicht – es wird lokal gespeichert.' : 'Gemeinsamer Speicher wird verbunden …';
       if (this.status === 'shared' && this.readOnlyShared) return 'Nur Lesezugriff auf den gemeinsamen Speicher – Fortschritt bleibt auf diesem Gerät.';
       if (this.status === 'shared') return 'Fortschritt wird geteilt – PC & iPad.';
       return 'Nur auf diesem Gerät gespeichert.';
     }
   };
+  Store.clean = Clean;
 })();
 
 </script>
@@ -7462,7 +8433,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   Duel.init = function () {
     if (initP) return initP;
     let claude = null;
-    try { claude = window.claude; } catch (e) { claude = null; }
+    try { claude = MR.runtime ? MR.runtime() : window.claude; } catch (e) { claude = null; }
     if (!claude || typeof claude.use !== 'function') { Duel.available = false; initP = Promise.resolve(null); return initP; }
     initP = Promise.resolve(claude.use('room')).then((ns) => {
       roomNs = ns || null;
@@ -7471,7 +8442,12 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     }, () => { Duel.available = false; return null; });
     return initP;
   };
-  Duel.unavailableText = 'Live-Duell braucht die veröffentlichte Version mit Verbindung: Beide öffnen das Spiel über den geteilten Link und sind angemeldet. Hier ist es gerade nicht verfügbar – alles andere funktioniert wie gewohnt.';
+  Object.defineProperty(Duel, 'unavailableText', {
+    get() {
+      return MR.Team && MR.Team.available() ? 'Für das Live-Duell braucht ihr ein gemeinsames Team: Unter „Zusammen spielen“ ein Team gründen und auf dem zweiten Gerät beitreten.'
+        : 'In dieser Version gibt es das Live-Duell nicht – alles andere funktioniert wie gewohnt.';
+    }
+  });
 
   /* ================================================================= helpers */
   const profileOf = (pid) => Store.profiles.find((x) => x.id === pid) || null;
@@ -7802,6 +8778,470 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
 
 </script>
 <script>
+/* ui/coop.js */
+/*
+ * coop.js — "Gemeinsam ermitteln": two devices solve one case together (namespace MR.Coop).
+ *
+ * Built on the plain db interface, so it runs over the claude db (artifact) and over the team
+ * adapter (hosted page) alike:
+ *   coopses/<caseId>     the joint case of a case (last writer wins):
+ *                        {sid, caseId, by, device, startAt, at, status running|solved|ended, finishedMs, solvedBy, stars, helps, mistakes}
+ *   coop/<sid>--<pid>    one doc per participant, written ONLY by that participant:
+ *                        {sid, caseId, pid, device, map: {key: [value, ts, by]}, helps, mistakes, at}
+ *   keys: p:<person> → [r,c]|null · m:<r,c> → 0|1 · n:<r,c> → [people] · s:<clue> → 0|1
+ * The board everybody sees is the merge of all maps: per key the entry with the highest (ts, by).
+ * ts is a Lamport clock, so concurrent edits never conflict; two people on one cell → the later wins.
+ * Where a room exists (team), the partner's cursor and selected person travel as presence.
+ */
+(function () {
+  'use strict';
+  const MR = window.MR = window.MR || {};
+  const U = MR.U, Store = MR.Store, UI = MR.UI;
+
+  const INVITE_MS = 20 * 60 * 1000;          // invitations younger than this pop up
+  const RUNNING_MS = 18 * 3600 * 1000;       // a joint case counts as running for this long
+  const WRITE_MS = 120, PRESENCE_MS = 150, LOAD_MAX_MS = 7000;
+  const ID_RE = /^[A-Za-z0-9_-]{1,80}$/;
+
+  const Coop = MR.Coop = {};
+  let sessions = {};          // caseId → coopses doc
+  let unsubSessions = null;
+  let C = null;               // the joint case open on this device
+  const listeners = new Set();
+
+  const now = () => Date.now();
+  const clone = (v) => (v == null ? v : JSON.parse(JSON.stringify(v)));
+  const same = (a, b) => JSON.stringify(a == null ? null : a) === JSON.stringify(b == null ? null : b);
+  const later = (a, b) => !b || a[1] > b[1] || (a[1] === b[1] && String(a[2]) > String(b[2]));
+  const profileOf = (pid) => Store.profiles.find((x) => x.id === pid) || null;
+  const nameOf = (pid) => { const p = profileOf(pid); return p ? p.name : 'Mitspieler/in'; };
+  const caseLabel = (p) => (p.n ? 'Fall ' + p.n : 'Übungsfall');
+  const mineMap = () => U.ls.get('coopmine', {}) || {};
+  function rememberMine(sid, pid) {
+    const m = mineMap();
+    m[sid] = pid;
+    const keys = Object.keys(m);
+    while (keys.length > 40) delete m[keys.shift()];
+    U.ls.set('coopmine', m);
+  }
+  function emit() { listeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); }
+  Coop.onChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
+
+  /* ================================================================= availability + sessions */
+  Coop.possible = () => Store.shared();
+  Coop.ready = () => Store.shared() && Store.profiles.length >= 2;
+  Coop.running = () => Object.keys(sessions).map((k) => sessions[k])
+    .filter((s) => s.status === 'running' && now() - s.at < RUNNING_MS && MR.data && MR.data.byId[s.caseId])
+    .sort((a, b) => b.at - a.at);
+  Coop.sessionFor = (caseId) => Coop.running().find((s) => s.caseId === caseId) || null;
+  Coop.isMine = (ses) => !!ses && (ses.device === Store.deviceId() || !!mineMap()[ses.sid]);
+  /** the running joint case this device takes part in (to continue it when the case is opened) */
+  Coop.current = (caseId) => {
+    const ses = Coop.sessionFor(caseId);
+    if (!ses || !Coop.isMine(ses)) return null;
+    const pid = mineMap()[ses.sid] || ses.by;
+    return { sid: ses.sid, startAt: ses.startAt, pid: pid };
+  };
+  Coop.active = () => !!C;
+
+  Coop.init = function () {
+    if (unsubSessions || !Store.shared()) return;
+    try {
+      unsubSessions = Store.db().collection('coopses').onSnapshot((snap) => {
+        const map = {};
+        snap.docs.forEach((d) => { const c = Store.clean.coopses(d.data()); if (c && c.caseId === d.id) map[d.id] = c; });
+        sessions = map;
+        if (C && map[C.caseId] && map[C.caseId].sid === C.sid) sessionChanged(map[C.caseId]);
+        // after a reload the case may already be open (solo) before this list arrived: continue together
+        if (!C && MR.Play.isOpen() && !MR.Play.isCoop()) {
+          const id = MR.Play.currentCase(), cur = id && Coop.current(id);
+          if (cur && profileOf(cur.pid)) setTimeout(() => { if (!C && MR.Play.isOpen() && MR.Play.currentCase() === id) Coop.join(id, cur.pid); }, 0);
+        }
+        invitations();
+        emit();
+      }, () => { unsubSessions = null; });
+    } catch (e) { unsubSessions = null; }
+  };
+
+  /* ================================================================= start / join / end */
+  function explain() {
+    if (!Store.shared()) {
+      UI.modal({ cls: 'modal', label: 'Gemeinsam ermitteln', html: '<p class="eyebrow">Gemeinsam ermitteln</p><h2>Erst verbinden</h2><p style="margin-top:10px">' +
+        (MR.Team && MR.Team.available() ? 'Gründet zuerst ein Team (Startseite oder Optionen → Zusammen spielen) und tretet auf dem zweiten Gerät bei.' : 'Gemeinsames Ermitteln braucht den gemeinsamen Speicher – der ist gerade nicht verbunden.') + '</p>' });
+      return;
+    }
+    UI.modal({ cls: 'modal', label: 'Gemeinsam ermitteln', html: '<p class="eyebrow">Gemeinsam ermitteln</p><h2>Zwei Detektive gesucht</h2><p style="margin-top:10px">Legt in den Optionen zuerst zwei Detektive an – dann zählt der gelöste Fall für euch beide.</p>' +
+      '<div class="modal-actions"><button class="btn btn-primary" data-nav="#optionen">Zu den Optionen</button></div>' });
+  }
+  /** start a joint case (or join the one already running); seed = the board of a game in progress */
+  Coop.start = function (caseId, seed) {
+    if (!Coop.ready()) { explain(); return; }
+    const p = MR.data && MR.data.byId[caseId];
+    if (!p) return;
+    if (Coop.sessionFor(caseId)) { Coop.join(caseId); return; }
+    const prof = Store.activeProfile();
+    if (!prof) return;
+    const t = now();
+    const ses = {
+      sid: caseId + '-' + t.toString(36), caseId: caseId, by: prof.id, device: Store.deviceId(), startAt: t - (seed ? Math.min(Math.max(0, seed.elapsed || 0), 6 * 3600e3) : 0),
+      at: t, status: 'running', finishedMs: null, solvedBy: null, stars: 0, helps: 0, mistakes: 0, players: [prof.id], endedBy: null
+    };
+    sessions[caseId] = ses;
+    Store.write('coopses/' + caseId, ses);
+    rememberMine(ses.sid, prof.id);
+    openCase(p, ses, prof.id, seed || null);
+    emit();
+    U.toast('Einladung an euer Team geschickt – ihr könnt sofort loslegen.', 'ok', 3200);
+  };
+  Coop.join = function (caseId, asPid) {
+    const ses = Coop.sessionFor(caseId);
+    const p = MR.data && MR.data.byId[caseId];
+    if (!ses || !p) { U.toast('Diese gemeinsame Ermittlung ist schon vorbei.'); return; }
+    if (!Coop.ready()) { explain(); return; }
+    let pid = asPid || mineMap()[ses.sid] || (Store.activeProfile() && Store.activeProfile().id);
+    // the inviting detective is busy on the other device: this device plays as somebody else
+    if (!asPid && !mineMap()[ses.sid] && pid === ses.by && ses.device !== Store.deviceId()) { choosePlayer(ses, (id) => Coop.join(caseId, id)); return; }
+    if (!profileOf(pid)) return;
+    if (!Store.activeProfile() || Store.activeProfile().id !== pid) Store.setActive(pid, true);
+    rememberMine(ses.sid, pid);
+    openCase(p, ses, pid, null);
+  };
+  function choosePlayer(ses, cb) {
+    const opts = Store.profiles.filter((x) => x.id !== ses.by);
+    UI.modal({
+      cls: 'modal', label: 'Wer ermittelt hier?',
+      html: '<p class="eyebrow">Gemeinsam ermitteln</p><h2>Wer ermittelt auf diesem Gerät?</h2><p class="muted" style="margin-top:6px">' + U.esc(nameOf(ses.by)) + ' ist schon auf dem anderen Gerät dabei.</p>' +
+        '<div class="dl-as" style="margin-top:14px">' + opts.map((pr) => '<button type="button" class="dl-as-btn" data-pick-pid="' + U.esc(pr.id) + '">' + U.avatarHtml(pr) + '<span>' + U.esc(pr.name) + '</span></button>').join('') + '</div>',
+      mount(el, api) { el.addEventListener('click', (ev) => { const b = ev.target.closest('[data-pick-pid]'); if (b) { api.close(); cb(b.dataset.pickPid); } }); }
+    });
+  }
+  function openCase(p, ses, pid, seed) {
+    if (C && C.sid !== ses.sid) Coop.detach();
+    C = {
+      caseId: p.id, p: p, sid: ses.sid, ses: ses, pid: pid, docs: {}, loaded: false, seed: seed,
+      mine: { sid: ses.sid, caseId: p.id, pid: pid, device: Store.deviceId(), map: {}, helps: 0, mistakes: 0, at: now() },
+      clock: 0, history: [], future: [], prevMaps: null, partners: {}, sel: null, cur: null, writeTimer: 0, presTimer: 0, lastPres: 0
+    };
+    if (seed) seedMine(seed);
+    if (MR.Play.isOpen()) MR.Play.close();
+    MR.Play.open(p, { coop: { sid: ses.sid, startAt: ses.startAt, pid: pid } });
+    if (location.hash !== '#fall-' + p.id) location.hash = '#fall-' + p.id;
+  }
+  function seedMine(seed) {
+    const m = C.mine.map;
+    let ts = 0;
+    Object.keys(seed.placements || {}).forEach((id) => { m['p:' + id] = [seed.placements[id].slice(0, 2), ++ts, C.pid]; });
+    (seed.marks || []).forEach((k) => { m['m:' + k] = [1, ++ts, C.pid]; });
+    Object.keys(seed.notes || {}).forEach((k) => { if ((seed.notes[k] || []).length) m['n:' + k] = [seed.notes[k].slice(), ++ts, C.pid]; });
+    (seed.struck || []).forEach((id) => { m['s:' + id] = [1, ++ts, C.pid]; });
+    C.mine.helps = seed.helps || 0;
+    C.mine.mistakes = seed.mistakes || 0;
+    C.clock = ts;
+  }
+  Coop.end = function () {
+    if (!C) return;
+    const ses = Object.assign({}, sessions[C.caseId] || C.ses, { status: 'ended', endedBy: C.pid, at: now() });
+    sessions[C.caseId] = ses;
+    Store.write('coopses/' + C.caseId, ses);
+    emit();
+  };
+
+  /* ================================================================= the open joint case */
+  let hooks = null;
+  /** called by the play screen once the board is built */
+  Coop.attach = function (h) {
+    if (!C) return false;
+    hooks = h;
+    const db = Store.db();
+    if (!db) { hooks.loaded(); return true; }
+    try {
+      C.unsub = db.collection('coop').where('sid', '==', C.sid).onSnapshot(onDocs, () => {});
+    } catch (e) { C.unsub = null; }
+    // never wait forever for the first answer (offline: the local copy is the truth)
+    C.loadTimer = setTimeout(() => { if (C && !C.loaded) finishLoad(); }, LOAD_MAX_MS);
+    joinRoom();
+    return true;
+  };
+  Coop.detach = function () {
+    if (!C) return;
+    const c = C;
+    flushWrite();
+    clearTimeout(c.loadTimer);
+    clearTimeout(c.presTimer);
+    if (c.unsub) { try { c.unsub(); } catch (e) { /* */ } }
+    if (c.unsubPeers) { try { c.unsubPeers(); } catch (e) { /* */ } }
+    if (c.room) { try { c.room.leave(); } catch (e) { /* */ } }
+    C = null;
+    hooks = null;
+  };
+  function onDocs(snap) {
+    if (!C) return;
+    const docs = {};
+    snap.docs.forEach((d) => { const c = Store.clean.coop(d.data()); if (c && c.sid === C.sid && d.id === C.sid + '--' + c.pid) docs[c.pid] = c; });
+    const remoteMine = docs[C.pid];
+    if (remoteMine) {
+      // my own doc from an earlier visit (reload, other tab): keep the newer entry per key
+      Object.keys(remoteMine.map).forEach((k) => { if (later(remoteMine.map[k], C.mine.map[k])) C.mine.map[k] = remoteMine.map[k]; });
+      C.mine.helps = Math.max(C.mine.helps, remoteMine.helps);
+      C.mine.mistakes = Math.max(C.mine.mistakes, remoteMine.mistakes);
+    }
+    docs[C.pid] = C.mine;
+    feed(docs);
+    C.docs = docs;
+    Object.keys(docs).forEach((pid) => { const m = docs[pid].map; Object.keys(m).forEach((k) => { if (m[k][1] > C.clock) C.clock = m[k][1]; }); });
+    if (!C.loaded && !(snap.metadata && snap.metadata.fromCache)) finishLoad();
+    else publishView();
+  }
+  function finishLoad() {
+    if (!C || C.loaded) return;
+    C.loaded = true;
+    clearTimeout(C.loadTimer);
+    C.docs[C.pid] = C.mine;
+    writeMine(true);
+    publishView();
+    if (hooks) hooks.loaded();
+  }
+  function merged() {
+    const out = {};
+    Object.keys(C.docs).forEach((pid) => {
+      const m = C.docs[pid].map;
+      Object.keys(m).forEach((k) => { if (later(m[k], out[k])) out[k] = m[k]; });
+    });
+    return out;
+  }
+  function viewOf(m) {
+    const p = C.p, N = p.size;
+    const ids = new Set(p.people.map((x) => x.id)), clues = new Set((p.clues || []).map((c) => c.id));
+    const cellOk = (k) => { const a = k.split(',').map(Number); return a.length === 2 && a[0] >= 0 && a[0] < N && a[1] >= 0 && a[1] < N; };
+    const byCell = {}, marks = new Set(), notes = {}, struck = new Set();
+    Object.keys(m).forEach((k) => {
+      const e = m[k], v = e[0], rest = k.slice(2);
+      if (k[0] === 'p') {
+        if (!ids.has(rest) || !v || v[0] >= N || v[1] >= N) return;
+        const ck = v[0] + ',' + v[1];
+        if (!byCell[ck] || later(e, byCell[ck].e)) byCell[ck] = { id: rest, e: e, q: v };   // one cell, two people: the later move wins
+      } else if (k[0] === 'm') { if (v && cellOk(rest)) marks.add(rest); }
+      else if (k[0] === 'n') { if (cellOk(rest) && v && v.length) { const list = v.filter((id) => ids.has(id)); if (list.length) notes[rest] = list; } }
+      else if (k[0] === 's') { if (v && clues.has(rest)) struck.add(rest); }
+    });
+    const placements = {};
+    Object.keys(byCell).forEach((ck) => { placements[byCell[ck].id] = byCell[ck].q.slice(); marks.delete(ck); delete notes[ck]; });
+    return { placements: placements, marks: marks, notes: notes, struck: struck };
+  }
+  function totals() {
+    let h = 0, m = 0;
+    Object.keys(C.docs).forEach((pid) => { h += C.docs[pid].helps || 0; m += C.docs[pid].mistakes || 0; });
+    return { helps: h, mistakes: m };
+  }
+  function publishView() {
+    if (!C || !hooks) return;
+    hooks.view(viewOf(merged()), totals());
+    hooks.partners(partnerList());
+  }
+  Coop.participants = () => (C ? Object.keys(C.docs).filter((pid) => profileOf(pid)) : []);
+
+  /* ---------------------------------------------------------------- local edits */
+  function scheduleWrite() {
+    clearTimeout(C.writeTimer);
+    C.writeTimer = setTimeout(() => writeMine(false), WRITE_MS);
+  }
+  function writeMine() {
+    if (!C) return;
+    clearTimeout(C.writeTimer);
+    C.writeTimer = 0;
+    C.mine.at = now();
+    Store.write('coop/' + C.sid + '--' + C.pid, clone(C.mine));
+  }
+  function flushWrite() { if (C && C.writeTimer) writeMine(); }
+  /** ops: [{k, v}] (record: [{k, b, a}] for undo) */
+  function apply(ops) {
+    ops.forEach((op) => { C.mine.map[op.k] = [clone(op.v), ++C.clock, C.pid]; });
+    C.docs[C.pid] = C.mine;
+    scheduleWrite();
+    publishView();
+  }
+  Coop.local = function (ops, record) {
+    if (!C || !ops.length) return;
+    apply(ops.map((o) => ({ k: o.k, v: o.a !== undefined ? o.a : o.v })));
+    if (record) { C.history.push(ops); if (C.history.length > 200) C.history.shift(); C.future = []; }
+  };
+  function undoRedo(from, to, field, other) {
+    if (!C || !from.length) return false;
+    const entry = from.pop();
+    const m = merged();
+    // only take back what is still as I left it (the partner's later moves stay)
+    const ops = entry.filter((op) => same(m[op.k] ? m[op.k][0] : null, op[other])).map((op) => ({ k: op.k, v: op[field] }));
+    to.push(entry);
+    if (!ops.length) { U.toast('Das hat inzwischen ' + partnerName() + ' geändert.'); return false; }
+    apply(ops);
+    return true;
+  }
+  Coop.undo = () => undoRedo(C.history, C.future, 'b', 'a');
+  Coop.redo = () => undoRedo(C.future, C.history, 'a', 'b');
+  Coop.canUndo = () => !!(C && C.history.length);
+  Coop.canRedo = () => !!(C && C.future.length);
+  Coop.count = function (kind) {
+    if (!C || (kind !== 'helps' && kind !== 'mistakes')) return;
+    C.mine[kind] = (C.mine[kind] || 0) + 1;
+    C.docs[C.pid] = C.mine;
+    scheduleWrite();
+    publishView();
+  };
+
+  /* ---------------------------------------------------------------- solved / ended */
+  Coop.solved = function (info) {
+    if (!C) return [];
+    const players = Coop.participants();
+    if (players.indexOf(C.pid) < 0) players.push(C.pid);
+    const t = totals();
+    const ses = Object.assign({}, sessions[C.caseId] || C.ses, { status: 'solved', finishedMs: info.ms, solvedBy: C.pid, stars: info.stars, helps: t.helps, mistakes: t.mistakes, players: players, at: now() });
+    sessions[C.caseId] = ses;
+    flushWrite();
+    Store.write('coopses/' + C.caseId, ses);
+    players.forEach((pid) => {
+      Store.recordWin(pid, C.caseId, { ms: info.ms, stars: info.stars, helps: t.helps, mistakes: t.mistakes, daily: info.daily, coop: true, coopWith: players.filter((x) => x !== pid) });
+    });
+    emit();
+    return players;
+  };
+  function sessionChanged(ses) {
+    C.ses = ses;
+    if (!hooks) return;
+    if (ses.status === 'solved' && ses.solvedBy !== C.pid) hooks.solved(ses);
+    else if (ses.status === 'ended') hooks.ended(ses);
+  }
+
+  /* ---------------------------------------------------------------- partner: presence + feed */
+  function partnerName() { const others = Coop.participants().filter((x) => x !== (C && C.pid)); return others.length ? nameOf(others[0]) : 'jemand anderes'; }
+  function joinRoom() {
+    let rt = null;
+    try { rt = MR.runtime ? MR.runtime() : null; } catch (e) { rt = null; }
+    if (!rt) return;
+    const sid = C.sid;
+    Promise.resolve(rt.use('room')).then((ns) => (ns ? ns.join('coop-' + C.caseId) : null)).then((room) => {
+      if (!room) return;
+      if (!C || C.sid !== sid) { try { room.leave(); } catch (e) { /* */ } return; }
+      C.room = room;
+      room.presence({ mr: 2, pid: C.pid, sid: C.sid, sel: C.sel, cur: C.cur }).catch(() => {});
+      C.unsubPeers = room.onPeers(() => { if (C && hooks) hooks.partners(partnerList()); }, () => {});
+    }).catch(() => { /* no room: the board still syncs over the db */ });
+  }
+  function partnerList() {
+    if (!C) return [];
+    const out = {};
+    Coop.participants().forEach((pid) => { if (pid !== C.pid) out[pid] = { pid: pid, online: false, sel: null, cur: null }; });
+    let peers = [];
+    try { peers = C.room ? C.room.peers() : []; } catch (e) { peers = []; }
+    const N = C.p.size, ids = new Set(C.p.people.map((x) => x.id));
+    peers.forEach((pr) => {
+      const v = pr && pr.presence;
+      if (!pr || pr.sameTab || !v || v.mr !== 2 || v.sid !== C.sid || typeof v.pid !== 'string' || !ID_RE.test(v.pid) || v.pid === C.pid) return;
+      const cur = Array.isArray(v.cur) && v.cur.length === 2 && v.cur.every((x) => typeof x === 'number' && x >= 0 && x < N && Math.floor(x) === x) ? [v.cur[0], v.cur[1]] : null;
+      out[v.pid] = { pid: v.pid, online: true, sel: typeof v.sel === 'string' && ids.has(v.sel) ? v.sel : null, cur: cur };
+    });
+    return Object.keys(out).map((k) => out[k]).filter((x) => profileOf(x.pid));
+  }
+  function sendPresence() {
+    if (!C || !C.room) return;
+    const t = now();
+    const go = () => { if (!C || !C.room) return; C.lastPres = now(); C.presTimer = 0; C.room.presence({ sel: C.sel, cur: C.cur }).catch(() => {}); };
+    if (t - C.lastPres >= PRESENCE_MS) { clearTimeout(C.presTimer); go(); }
+    else if (!C.presTimer) C.presTimer = setTimeout(go, PRESENCE_MS - (t - C.lastPres));
+  }
+  Coop.cursor = (cell) => { if (!C) return; const v = cell ? [cell[0], cell[1]] : null; if (same(v, C.cur)) return; C.cur = v; sendPresence(); };
+  Coop.select = (pid) => { if (!C) return; if ((pid || null) === C.sel) return; C.sel = pid || null; sendPresence(); };
+  /** tiny messages about what the partner just did (not for the first load) */
+  function feed(docs) {
+    if (!hooks) return;
+    const prev = C.prevMaps;
+    C.prevMaps = {};
+    Object.keys(docs).forEach((pid) => { C.prevMaps[pid] = { map: Object.assign({}, docs[pid].map), helps: docs[pid].helps, mistakes: docs[pid].mistakes }; });
+    if (!prev || !C.loaded) return;
+    const p = C.p;
+    Object.keys(docs).forEach((pid) => {
+      if (pid === C.pid || !prev[pid]) { if (pid !== C.pid && !prev[pid] && profileOf(pid)) hooks.feed(nameOf(pid) + ' ermittelt mit.'); return; }
+      const before = prev[pid], d = docs[pid], who = nameOf(pid);
+      Object.keys(d.map).forEach((k) => {
+        if (k[0] !== 'p' || !later(d.map[k], before.map[k])) return;
+        const per = U.person(p, k.slice(2));
+        if (!per) return;
+        const v = d.map[k][0];
+        if (v) hooks.feed(who + ' setzt ' + per.name + ' → ' + U.room(p, p.roomOf[v[0]][v[1]]).name);
+        else hooks.feed(who + ' nimmt ' + per.name + ' vom Plan');
+      });
+      if (d.helps > before.helps) hooks.feed(who + ' hat einen Tipp geholt');
+      if (d.mistakes > before.mistakes) hooks.feed(who + ' lag mit der Anklage daneben');
+    });
+  }
+
+  /* ================================================================= invitations */
+  function invitations() {
+    if (!Coop.ready() || !MR.data) return;
+    const dev = Store.deviceId();
+    const seen = U.ls.get('coopseen', {}) || {};
+    let changed = false;
+    Coop.running().forEach((ses) => {
+      if (ses.device === dev || now() - ses.at > INVITE_MS || seen[ses.sid] || Coop.isMine(ses) || (C && C.sid === ses.sid)) return;
+      seen[ses.sid] = now();
+      changed = true;
+      invite(ses);
+    });
+    if (changed) {
+      const keys = Object.keys(seen).sort((a, b) => seen[a] - seen[b]);
+      while (keys.length > 60) delete seen[keys.shift()];
+      U.ls.set('coopseen', seen);
+    }
+  }
+  const openInvites = new Set();
+  function invite(ses) {
+    const p = MR.data.byId[ses.caseId], who = profileOf(ses.by);
+    if (!p || openInvites.has(ses.sid)) return;
+    openInvites.add(ses.sid);
+    U.sound('hint');
+    UI.modal({
+      cls: 'modal coop-invite', label: 'Einladung',
+      html: '<div class="coop-invite-head">' + (who ? U.avatarHtml(who, 'avatar-lg') : '') + '<div><p class="eyebrow">Gemeinsam ermitteln</p>' +
+        '<h2>' + U.esc(nameOf(ses.by)) + ' möchte ' + U.esc(caseLabel(p)) + ' gemeinsam lösen</h2></div></div>' +
+        '<p class="muted" style="margin-top:8px">„' + U.esc(p.title) + '“ · ' + U.esc(U.tierName(p.tier)) + ' · ' + p.size + '×' + p.size + '</p>' +
+        '<p style="margin-top:8px">Mitmachen? Ihr seht alles live und löst den Fall zusammen.</p>' +
+        '<div class="modal-actions"><button class="btn" data-close>Später</button><button class="btn btn-primary" data-coop-join>Mitmachen</button></div>',
+      mount(el, api) { el.querySelector('[data-coop-join]').addEventListener('click', () => { api.close(); Coop.join(ses.caseId); }); },
+      onClose() { openInvites.delete(ses.sid); }
+    });
+  }
+
+  /* ================================================================= start screen card */
+  Coop.cardHtml = function () {
+    const hosted = !!(MR.Team && MR.Team.available());
+    if (!Store.shared() && !hosted) return '';
+    const chip = hosted && MR.Team.inTeam() ? MR.Team.chipHtml() : '';
+    const head = '<div class="coop-head"><h2 class="coop-title">' + U.icon('users') + 'Gemeinsam ermitteln</h2>' + chip + '</div>';
+    const intro = '<p class="coop-lead">Löst einen Fall zusammen – jede und jeder auf dem eigenen Gerät. Ihr seht live, wen die andere Person wohin setzt, und der Fall zählt für euch beide.</p>';
+    let body;
+    if (!Store.shared()) {
+      body = intro + (MR.Team.inTeam() ? '<p class="muted">Das Team wird gerade verbunden …</p>' : '<p class="coop-sub">Dafür braucht ihr ein gemeinsames Team – ein Code genügt, kein Konto.</p>' + MR.Team.ctaHtml());
+    } else if (Store.profiles.length < 2) {
+      body = intro + '<p class="coop-sub">Legt dafür zuerst zwei Detektive an.</p><div class="team-actions"><button class="btn btn-primary" data-nav="#optionen">' + U.icon('plus') + 'Detektiv/in anlegen</button></div>';
+    } else {
+      const run = Coop.running()[0];
+      if (run) {
+        const p = MR.data.byId[run.caseId], mine = Coop.isMine(run), who = profileOf(run.by);
+        body = '<div class="coop-running">' + (who ? U.avatarHtml(who) : '') + '<div><p class="eyebrow">Gemeinsame Ermittlung läuft</p><p class="coop-case"><b>' + U.esc(caseLabel(p)) + '</b> · ' + U.esc(p.title) + '</p>' +
+          '<p class="muted">gestartet von ' + U.esc(nameOf(run.by)) + '</p></div>' +
+          '<button class="btn btn-primary" data-coop-join="' + U.esc(run.caseId) + '">' + U.icon('magnifier') + (mine ? 'Weiter ermitteln' : 'Beitreten') + '</button></div>';
+      } else {
+        const daily = MR.Daily ? MR.Daily.caseFor() : null;
+        body = intro + '<div class="team-actions">' + (daily ? '<button class="btn btn-primary" data-coop-case="' + U.esc(daily.id) + '">' + U.icon('users') + 'Fall des Tages gemeinsam</button>' : '') +
+          '<button class="btn" data-nav="#faelle">' + U.icon('book') + 'Fall auswählen</button></div>' +
+          '<p class="note">Tipp: Auf jeder Fallakte startet „Gemeinsam ermitteln“ – das andere Gerät bekommt eine Einladung.</p>';
+      }
+    }
+    return '<section class="coop-card">' + head + body + '</section>';
+  };
+})();
+
+</script>
+<script>
 /* ui/board.js */
 /*
  * board.js — the SVG board of one case.
@@ -7995,6 +9435,13 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
         cur = this.rect(st.cursor[0], st.cursor[1], 'rx="12" fill="none" stroke="#14211d" stroke-opacity=".75" stroke-width="11"', 5) +
           this.rect(st.cursor[0], st.cursor[1], 'rx="12" fill="#f5d27a" fill-opacity=".12" stroke="#f5d27a" stroke-width="5"', 5);
       }
+      /* co-op: where the partner is pointing, and the person they hold (soft, in their colour) */
+      (st.partners || []).forEach((pt) => {
+        const col = /^#[0-9a-fA-F]{3,8}$/.test(pt.color || '') ? pt.color : '#c9a24a';
+        if (pt.cur) cur += this.rect(pt.cur[0], pt.cur[1], 'rx="14" fill="' + col + '" fill-opacity=".10" stroke="' + col + '" stroke-opacity=".85" stroke-width="5" stroke-dasharray="14 9"', 9);
+        const q = pt.sel && st.placements[pt.sel];
+        if (q) cur += '<circle cx="' + (this.x(q[1]) + cell / 2) + '" cy="' + (this.y(q[0]) + cell / 2) + '" r="' + cell * .44 + '" fill="none" stroke="' + col + '" stroke-width="5" stroke-opacity=".9"/>';
+      });
       this.set('cursor', cur);
 
       /* culprit stamp */
@@ -8059,7 +9506,8 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       elapsed: 0, helps: 0, mistakes: 0, introSeen: false, solved: false, revealed: false,
       selected: null, mode: 'place', cursor: null, history: [], future: [], pending: null,
       violated: new Set(), badCells: [], highlight: [], focus: [], used: new Set(), hint: null, win: null,
-      fresh: null, freshMark: null, lifted: null, over: null, paused: false, dirty: false, activeChip: null
+      fresh: null, freshMark: null, lifted: null, over: null, paused: false, dirty: false, activeChip: null,
+      coop: null, coopLoading: false, partners: []
     };
   }
   function serialize() {
@@ -8094,8 +9542,12 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   function save() {
     if (!S) return;
     S.dirty = false;
+    if (S.coop) return;                     // a joint case lives in the coop docs (MR.Coop)
     Store.writeSave(S.pid, S.p.id, serialize());
   }
+  const compete = () => Store.settings.compete === true;
+  const nameOf = (pid) => { const pr = Store.profiles.find((x) => x.id === pid); return pr ? pr.name : 'Mitspieler/in'; };
+  function count(kind) { if (S.coop && MR.Coop) MR.Coop.count(kind); else S[kind]++; }
   const readOnly = () => S.solved || S.revealed;
   const personAt = (r, c) => Object.keys(S.placements).find((id) => { const q = S.placements[id]; return q && q[0] === r && q[1] === c; }) || null;
 
@@ -8107,21 +9559,38 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     const before = S.pending;
     S.pending = null;
     if (!before || snapKey(before) === snapKey(snapshot())) return false;
+    if (S.coop) { coopOps(before); return true; }
     S.history.push(before);
     if (S.history.length > 300) S.history.shift();
     S.future = [];
     return true;
   }
+  /** what changed on the board, as co-op ops {k, b(before), a(after)} */
+  function coopOps(before) {
+    const ops = [];
+    const js = (v) => JSON.stringify(v == null ? null : v);
+    S.p.people.forEach((per) => { const b = before.placements[per.id] || null, a = S.placements[per.id] || null; if (js(b) !== js(a)) ops.push({ k: 'p:' + per.id, b: b, a: a }); });
+    const bm = new Set(before.marks);
+    S.marks.forEach((k) => { if (!bm.has(k)) ops.push({ k: 'm:' + k, b: 0, a: 1 }); });
+    bm.forEach((k) => { if (!S.marks.has(k)) ops.push({ k: 'm:' + k, b: 1, a: 0 }); });
+    new Set(Object.keys(before.notes).concat(Object.keys(S.notes))).forEach((k) => {
+      const b = before.notes[k] || [], a = S.notes[k] || [];
+      if (js(b) !== js(a)) ops.push({ k: 'n:' + k, b: b.slice(), a: a.slice() });
+    });
+    if (ops.length && MR.Coop) MR.Coop.local(ops, true);
+  }
   function applySnap(sn) { S.placements = sn.placements; S.marks = new Set(sn.marks); S.notes = sn.notes; }
   function undo() {
-    if (!S || readOnly() || S.paused || !S.history.length) return;
+    if (S && S.coop && !readOnly() && !S.paused && !S.coopLoading) { if (MR.Coop.undo()) { afterBoardChange('undo'); U.sound('note'); } return; }
+    if (!S || readOnly() || S.paused || S.coopLoading || !S.history.length) return;
     S.future.push(snapshot());
     applySnap(S.history.pop());
     afterBoardChange('undo');
     U.sound('note');
   }
   function redo() {
-    if (!S || readOnly() || S.paused || !S.future.length) return;
+    if (S && S.coop && !readOnly() && !S.paused && !S.coopLoading) { if (MR.Coop.redo()) { afterBoardChange('redo'); U.sound('note'); } return; }
+    if (!S || readOnly() || S.paused || S.coopLoading || !S.future.length) return;
     S.history.push(snapshot());
     applySnap(S.future.pop());
     afterBoardChange('redo');
@@ -8159,7 +9628,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     board.shakeCell(r, c);
   }
   function place(pid, r, c) {
-    if (readOnly() || S.paused || !board.inside(r, c)) return false;
+    if (readOnly() || S.paused || S.coopLoading || !board.inside(r, c)) return false;
     if (U.isBlocked(S.p, r, c)) { blockedInfo(r, c); return false; }
     const occ = personAt(r, c);
     if (occ === pid) return false;
@@ -8194,7 +9663,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     return true;
   }
   function toggleMark(r, c) {
-    if (readOnly() || S.paused || personAt(r, c)) return;
+    if (readOnly() || S.paused || S.coopLoading || personAt(r, c)) return;
     if (U.isBlocked(S.p, r, c) && !S.marks.has(K(r, c))) { board.shakeCell(r, c); return; }
     begin();
     const on = !S.marks.has(K(r, c));
@@ -8202,7 +9671,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     if (commit()) { U.sound(on ? 'note' : 'erase'); afterBoardChange('mark'); }
   }
   function toggleNote(r, c, pid) {
-    if (readOnly() || S.paused) return;
+    if (readOnly() || S.paused || S.coopLoading) return;
     if (!pid) { U.toast('Wähle zuerst eine Person für die Notiz.'); return; }
     if (personAt(r, c)) return;
     const k = K(r, c);
@@ -8220,7 +9689,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     delete S.notes[k];
   }
   function eraseCell(r, c) {
-    if (readOnly() || S.paused) return;
+    if (readOnly() || S.paused || S.coopLoading) return;
     begin();
     clearCell(r, c);
     if (commit()) { U.sound('erase'); afterBoardChange('erase'); }
@@ -8282,7 +9751,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       placements: S.placements, marks: S.win ? new Set() : S.marks, notes: S.win ? {} : S.notes, selected: S.selected,
       guides: Store.settings.guides && !S.win, conflicts: Store.settings.conflicts ? conf : [], highlight: S.highlight,
       focus: S.focus, badCells: S.badCells, win: S.win, cursor: S.cursor, fresh: S.fresh, freshMark: S.freshMark,
-      lifted: S.lifted, over: S.over
+      lifted: S.lifted, over: S.over, partners: S.coop ? (S.partners || []).filter((x) => x.online) : []
     };
   }
   function renderBoardLayer() { if (board) board.renderDynamic(boardState()); }
@@ -8312,6 +9781,9 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       if (!el) return;
       el.classList.toggle('is-placed', !!S.placements[per.id]);
       el.classList.toggle('is-selected', S.selected === per.id);
+      const pt = S.coop ? (S.partners || []).find((x) => x.online && x.sel === per.id) : null;
+      el.classList.toggle('is-partner-sel', !!pt);
+      if (pt) el.style.setProperty('--partner', /^#[0-9a-fA-F]{3,8}$/.test(pt.color || '') ? pt.color : '#c9a24a'); else el.style.removeProperty('--partner');
       el.setAttribute('aria-pressed', S.selected === per.id ? 'true' : 'false');
     });
   }
@@ -8323,8 +9795,8 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     if (done) { renderDoneBar(); return; }
     const off = S.paused;
     U.$$('[data-mode]', D.toolbar).forEach((b) => { b.setAttribute('aria-pressed', b.dataset.mode === S.mode ? 'true' : 'false'); b.disabled = off; });
-    D.undo.disabled = off || !S.history.length;
-    D.redo.disabled = off || !S.future.length;
+    D.undo.disabled = off || (S.coop ? !MR.Coop.canUndo() : !S.history.length);
+    D.redo.disabled = off || (S.coop ? !MR.Coop.canRedo() : !S.future.length);
     D.check.disabled = off;
     D.hintBtn.disabled = off;
     const all = Object.keys(S.placements).length === S.p.people.length;
@@ -8421,14 +9893,14 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
 
   /* ================================================================= clock */
   function running() {
-    if (S && S.duel && !readOnly()) return true;
+    if (S && (S.duel || S.coop) && !readOnly()) return true;
     return !!S && !S.paused && !document.hidden && !UI.modalOpen() && !UI.coachActive && S.introSeen && !readOnly();
   }
   function onTick() {
     const now = Date.now(), dt = now - lastTick;
     lastTick = now;
-    if (S && S.duel && !readOnly()) {
-      S.elapsed = Math.max(0, now - S.duel.startAt);
+    if (S && (S.duel || S.coop) && !readOnly()) {
+      S.elapsed = Math.max(0, now - (S.duel || S.coop).startAt);
       saveTick += dt;
       if (saveTick > 10000) { saveTick = 0; save(); }
     } else if (running() && dt > 0 && dt < 5000) {
@@ -8441,6 +9913,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   function setPaused(v) {
     if (!S) return;
     if (S.duel && v) { U.toast('Im Live-Duell läuft die Zeit für alle weiter.'); return; }
+    if (S.coop && v) { U.toast('Beim gemeinsamen Ermitteln läuft die Zeit für euch beide weiter.'); return; }
     S.paused = !!v && !readOnly();
     if (D.pauseCover) D.pauseCover.hidden = !S.paused;
     const b = D.root && D.root.querySelector('[data-act="pause"]');
@@ -8477,7 +9950,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     if (UI.popoverOpen()) UI.closePopover();
     hideCellPop();
     const cell = board.cellFromClient(ev.clientX, ev.clientY);
-    if (!cell || readOnly() || S.paused) return;
+    if (!cell || readOnly() || S.paused || S.coopLoading) return;
     ev.preventDefault();
     try { D.svg.setPointerCapture(ev.pointerId); } catch (e) { /* */ }
     const [r, c] = cell;
@@ -8515,7 +9988,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   function removeRing(g) { if (g && g.ring) { g.ring.remove(); g.ring = null; } }
 
   function onTrayDown(ev, el) {
-    if (!S || readOnly() || S.paused) return;
+    if (!S || readOnly() || S.paused || S.coopLoading) return;
     if (ev.button !== 0 && ev.pointerType === 'mouse') return;
     G = { kind: 'tray', id: ev.pointerId, pid: el.dataset.pid, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), moved: false, el: el, type: ev.pointerType };
   }
@@ -8628,6 +10101,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     }
   }
   function tapCell(r, c) {
+    if (S && S.coop && MR.Coop) MR.Coop.cursor([r, c]);
     const pid = personAt(r, c);
     if (S.mode === 'place') {
       if (pid) {
@@ -8645,6 +10119,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     else if (S.mode === 'erase') eraseCell(r, c);
   }
   function selectPerson(pid) {
+    if (S && S.coop && MR.Coop) setTimeout(() => { if (S && S.coop) MR.Coop.select(S.selected); }, 0);
     if (!S || S.paused) return;
     S.selected = S.selected === pid ? null : pid;
     U.sound('select');
@@ -8654,7 +10129,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   }
   function onContextMenu(ev) {
     ev.preventDefault();
-    if (!S || readOnly() || S.paused) return;
+    if (!S || readOnly() || S.paused || S.coopLoading) return;
     const cell = board.cellFromClient(ev.clientX, ev.clientY);
     if (!cell || ev.pointerType === 'touch') return;
     G = null;
@@ -8680,6 +10155,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     const move = (dr, dc) => {
       ev.preventDefault();
       S.cursor = [U.clamp(cur[0] + dr, 0, N - 1), U.clamp(cur[1] + dc, 0, N - 1)];
+      if (S.coop && MR.Coop) MR.Coop.cursor(S.cursor);
       renderBoardLayer();
     };
     switch (ev.key) {
@@ -8759,7 +10235,9 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     const cb = ev.target.closest('.ccheck');
     if (cb) {
       const id = cb.closest('.crow').dataset.clue;
+      if (S.coopLoading) return;
       if (S.struck.has(id)) S.struck.delete(id); else { S.struck.add(id); U.sound('clack'); }
+      if (S.coop && MR.Coop) MR.Coop.local([{ k: 's:' + id, v: S.struck.has(id) ? 1 : 0 }], false);
       save();
       renderClueStatus();
     }
@@ -8767,9 +10245,9 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
 
   /* ================================================================= check */
   function doCheck() {
-    if (!S || readOnly() || S.paused) return;
+    if (!S || readOnly() || S.paused || S.coopLoading) return;
     const res = U.clues('check', S.p, S.placements) || {};
-    S.helps++;
+    count('helps');
     const badSet = new Set();
     const conf = res.conflicts || [];
     conf.forEach((c) => (c.people || []).forEach((id) => badSet.add(id)));
@@ -8841,9 +10319,9 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     };
   }
   function hint() {
-    if (!S || readOnly() || S.paused) return;
+    if (!S || readOnly() || S.paused || S.coopLoading) return;
     if (S.hint) { advanceHint(); return; }
-    S.helps++;
+    count('helps');
     const h = nextHint();
     S.hint = h;
     boardIntoView();
@@ -8856,7 +10334,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   function advanceHint() {
     const h = S.hint;
     if (!h || h.kind === 'wrong' || h.stage >= (h.kind === 'final' ? 2 : 3)) return;
-    S.helps++;
+    count('helps');
     h.stage++;
     if (h.kind === 'step' && h.stage === 3) { showHintPlacement(); return; }
     renderHint();
@@ -8947,7 +10425,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
 
   /* ================================================================= accuse + win */
   function accuse() {
-    if (!S || readOnly() || S.paused) return;
+    if (!S || readOnly() || S.paused || S.coopLoading) return;
     if (Object.keys(S.placements).length < S.p.people.length) { U.toast('Erst wenn alle Personen gesetzt sind, kannst du anklagen.'); return; }
     closeHint(true);
     boardIntoView();
@@ -8974,7 +10452,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     const msgEl = el.querySelector('.accuse-msg');
     const per = U.person(S.p, pid);
     if (wrong.length) {
-      S.mistakes++;
+      count('mistakes');
       msgEl.hidden = false;
       msgEl.textContent = 'Die Indizien passen noch nicht – ' + (wrong.length === 1 ? '1 Person steht' : wrong.length + ' Personen stehen') + ' falsch.';
       U.sound('error');
@@ -8982,7 +10460,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       return;
     }
     if (pid !== S.p.murderer) {
-      S.mistakes++;
+      count('mistakes');
       msgEl.hidden = false;
       msgEl.textContent = per.name + ' hat ein Alibi. Wer war wirklich allein mit dem Opfer?';
       U.sound('error');
@@ -8999,6 +10477,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   }
   function win() {
     const p = S.p;
+    if (S.coop && MR.Coop) { coopWin(); return; }
     S.solved = true;
     S.selected = null;
     closeHint(true);
@@ -9012,12 +10491,56 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     if (rec) rec.unlocked = before ? MR.Achv.diff(S.pid, before) : null;
     if (rec) rec.daily = !!daily;
     save();
+    celebrate(ms, stars, rec);
+  }
+  /** correct accusation on this device: the joint case is solved for everybody in it */
+  function coopWin() {
+    const p = S.p;
+    S.solved = true;
+    S.selected = null;
+    closeHint(true);
+    winState();
+    const ms = Math.round(S.elapsed);
+    const stars = starsFor();
+    const before = MR.Achv ? MR.Achv.snapshot(S.pid) : null;
+    const daily = MR.Daily && MR.Daily.isDaily(p.id) ? MR.Daily.today() : null;
+    const players = MR.Coop.solved({ ms: ms, stars: stars, daily: daily });
+    celebrate(ms, stars, { coop: true, players: players, by: S.pid, daily: !!daily, unlocked: before ? MR.Achv.diff(S.pid, before) : null });
+  }
+  /** the partner accused correctly: show the same result here */
+  function coopSolvedRemote(ses) {
+    if (!S || !S.coop || S.solved) return;
+    S.placements = clone(S.p.solution || S.placements);
+    S.solved = true;
+    S.selected = null;
+    S.elapsed = ses.finishedMs || S.elapsed;
+    if (ses.helps != null) { S.helps = ses.helps; S.mistakes = ses.mistakes; }
+    closeHint(true);
+    UI.closeAll();
+    winState();
+    celebrate(ses.finishedMs || Math.round(S.elapsed), ses.stars || starsFor(), { coop: true, players: ses.players, by: ses.solvedBy, daily: !!(MR.Daily && MR.Daily.isDaily(S.p.id)) });
+  }
+  function coopEndedRemote(ses) {
+    if (!S || !S.coop || S.solved) return;
+    const by = ses.endedBy;
+    S.coop = null;
+    S.partners = [];
+    if (MR.Coop) MR.Coop.detach();
+    const pb = D.root && D.root.querySelector('[data-act="pause"]');
+    if (pb) pb.hidden = false;
+    lastTick = Date.now();
+    save();
+    renderPartnerChip();
+    render();
+    U.toast(by && by !== S.pid ? nameOf(by) + ' hat die gemeinsame Ermittlung beendet – du kannst allein weiter ermitteln.' : 'Gemeinsame Ermittlung beendet – du kannst allein weiter ermitteln.', null, 4200);
+  }
+  function celebrate(ms, stars, rec) {
+    const p = S.p;
     U.sound('stamp');
     setTimeout(() => U.sound('win'), 420);
     render();
-    const v = U.victim(p), vq = S.placements[v.id];
-    const q = board.cellRect(vq[0], vq[1]);
-    if (!U.reduced()) U.fx('celebrate', { kind: 'confetti', duration: 3200, origin: { x: q.left + q.width / 2, y: q.top + q.height / 2 } });
+    const v = U.victim(p), vq = v && S.placements[v.id];
+    if (vq && board && !U.reduced()) { const q = board.cellRect(vq[0], vq[1]); U.fx('celebrate', { kind: 'confetti', duration: 3200, origin: { x: q.left + q.width / 2, y: q.top + q.height / 2 } }); }
     setTimeout(() => showWinCard(ms, stars, rec), U.reduced() ? 200 : 1700);
   }
   function compareText(ms, p) {
@@ -9038,9 +10561,10 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     const r = Store.result(S.pid, p.id) || {};
     ms = ms || r.bestMs || 0;
     stars = stars || r.stars || 1;
-    const cmp = compareText(ms, p);
+    const coop = !!(rec && rec.coop);
+    const cmp = coop || !compete() ? '' : compareText(ms, p);
     const next = MR.data ? MR.data.nextAfter(p.id) : null;
-    const best = rec && rec.previousBest ? (rec.previousBest <= ms ? 'Deine Bestzeit: ' + U.fmtTime(rec.previousBest) : 'Neue Bestzeit! Vorher: ' + U.fmtTime(rec.previousBest)) : '';
+    const best = !coop && rec && rec.previousBest ? (rec.previousBest <= ms ? 'Deine Bestzeit: ' + U.fmtTime(rec.previousBest) : 'Neue Bestzeit! Vorher: ' + U.fmtTime(rec.previousBest)) : '';
     const un = rec && rec.unlocked;
     let medals = '';
     if (un && (un.achievements.length || un.rankUp)) {
@@ -9052,11 +10576,14 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     }
     const dailyNote = rec && rec.daily ? '<p class="compare">Fall des Tages gelöst' + (MR.Daily ? ' – ' + MR.Daily.streak(S.pid) + (MR.Daily.streak(S.pid) === 1 ? ' Tag' : ' Tage') + ' in Folge' : '') + '!</p>' : '';
     const duelBox = S.duel && MR.Duel ? '<div class="duel-box">' + MR.Duel.standingsHtml() + '</div>' : '';
+    const team = coop ? (rec.players && rec.players.length ? rec.players : [S.pid]).map((pid) => Store.profiles.find((x) => x.id === pid)).filter(Boolean) : [];
+    const coopHead = coop ? '<div class="coop-win"><span class="coop-avatars">' + team.map((pr) => U.avatarHtml(pr, 'avatar-lg')).join('') + '</span>' +
+      '<div><b>Gemeinsam gelöst!</b><span class="muted">' + U.esc(team.map((pr) => pr.name).join(' & ')) + (rec.by && team.length > 1 ? ' · angeklagt von ' + U.esc(nameOf(rec.by)) : '') + '</span></div></div>' : '';
     UI.modal({
       cls: 'dossier has-stamp', label: 'Fall gelöst',
       html: '<div class="dossier-tab">Fallakte ' + (p.n || 'Übung') + '</div>' +
         '<div class="stamp-slot"><div class="stamp-slam">' + U.svgWrap(U.art('stamp', 'FALL GELÖST', {}), '0 0 300 110') + '</div></div>' +
-        '<div class="dossier-win-head"><p class="eyebrow">' + U.esc(U.settingName(p.setting)) + '</p><h2 class="display" style="font-size:var(--fs-3xl);color:var(--accent);margin:6px 0 4px">' + U.esc(p.title) + '</h2></div>' +
+        coopHead + '<div class="dossier-win-head"><p class="eyebrow">' + U.esc(U.settingName(p.setting)) + '</p><h2 class="display" style="font-size:var(--fs-3xl);color:var(--accent);margin:6px 0 4px">' + U.esc(p.title) + '</h2></div>' +
         '<div class="deco-rule" aria-hidden="true"><i></i></div>' +
         '<div class="win-stats"><div class="kpi"><b class="num">' + U.fmtTime(ms) + '</b><span>Zeit</span></div>' +
         '<div class="kpi"><b>' + S.helps + '</b><span>Hilfen</span></div><div class="kpi"><b>' + S.mistakes + '</b><span>Fehler</span></div>' +
@@ -9065,11 +10592,11 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
         '<p class="dossier-section-title">Auflösung</p><p class="typed-text">' + U.esc(p.epilogue || 'Der Fall ist aufgeklärt.') + '</p>' +
         (cmp && !S.duel ? '<div class="compare">' + U.esc(cmp) + '</div>' : '') + (best ? '<p class="note" style="margin-top:10px">' + U.esc(best) + '</p>' : '') +
         '<div class="dossier-actions"><button class="btn" data-act="overview">Zur Übersicht</button>' +
-        (next ? '<button class="btn btn-primary" data-act="next">Nächster Fall</button>' : '') + '</div>',
+        (next ? '<button class="btn btn-primary" data-act="next">' + (coop && MR.Coop && MR.Coop.ready() ? 'Nächster Fall gemeinsam' : 'Nächster Fall') + '</button>' : '') + '</div>',
       mount(el, api) {
         el.querySelector('[data-act="overview"]').addEventListener('click', () => { api.close(); MR.go('#faelle'); });
         const nb = el.querySelector('[data-act="next"]');
-        if (nb) nb.addEventListener('click', () => { api.close(); MR.go('#fall-' + next.id); });
+        if (nb) nb.addEventListener('click', () => { api.close(); if (coop && MR.Coop && MR.Coop.ready()) MR.Coop.start(next.id); else MR.go('#fall-' + next.id); });
         D.winCard = el;
       },
       onClose() { if (D) D.winCard = null; if (S) renderToolbar(); }
@@ -9091,12 +10618,14 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
         (v ? '<div class="victim-row"><span class="avatar avatar-xl">' + U.portrait(v.avatar, { mood: 'dead' }) + '</span><div><p class="eyebrow" style="color:var(--crime)">Das Opfer</p><b>' + U.esc(v.full || v.name) + '</b><p class="muted">' + U.esc(v.role || '') + '</p></div></div>' : '') +
         '<p class="dossier-section-title">Verdächtige</p><div class="lineup">' +
         sus.map((x) => '<div class="lineup-item"><span class="avatar avatar-lg" style="--ring:' + x.color + '">' + U.portrait(x.avatar) + '</span><b>' + U.esc(x.full || x.name) + '</b><small>' + U.esc(x.role || '') + '</small></div>').join('') + '</div>' +
-        '<div class="dossier-actions">' + (first ? '<button class="btn" data-act="back">Zurück</button><button class="btn btn-primary" data-act="start">Ermittlung beginnen</button>' : '<button class="btn btn-primary" data-act="start">Weiter ermitteln</button>') + '</div>',
+        '<div class="dossier-actions">' + (first ? '<button class="btn" data-act="back">Zurück</button>' + (MR.Coop && MR.Coop.ready() && !S.coop ? '<button class="btn" data-act="coop">' + U.icon('users') + 'Gemeinsam ermitteln</button>' : '') + '<button class="btn btn-primary" data-act="start">Ermittlung beginnen</button>' : '<button class="btn btn-primary" data-act="start">Weiter ermitteln</button>') + '</div>',
       mount(el, api) {
         el.querySelector('[data-act="start"]').addEventListener('click', () => {
           api.close('start');
           if (first) { S.introSeen = true; save(); U.sound('pageturn'); render(); if (MR.pendingTutorial) { MR.pendingTutorial = false; setTimeout(startTutorial, 250); } }
         });
+        const cb = el.querySelector('[data-act="coop"]');
+        if (cb) cb.addEventListener('click', () => { const id = p.id; api.close('coop'); MR.Coop.start(id); });
         const b = el.querySelector('[data-act="back"]');
         if (b) b.addEventListener('click', () => { api.close('back'); MR.go('#faelle'); });
       }
@@ -9170,11 +10699,21 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       { label: 'Fallakte ansehen', icon: 'book', onClick: () => showDossier(false) },
       { label: 'Möbel in diesem Fall', icon: 'door', onClick: showLegend },
       { label: 'Regeln & Begriffe', icon: 'info', onClick: showGlossary },
-      ...(MR.Duel && MR.Duel.available ? [{ label: 'Live-Duell mit diesem Fall', icon: 'users', onClick: () => MR.Duel.open(S.p.id) }] : []),
-      { sep: true },
-      { label: 'Neu starten', icon: 'refresh', onClick: confirmRestart },
-      { label: 'Lösung zeigen', icon: 'eye', danger: true, onClick: async () => { if (await UI.confirm({ title: 'Lösung zeigen?', text: 'Der Fall zählt dann als nicht gelöst. Danach kannst du dir den Lösungsweg ansehen.', yes: 'Lösung zeigen', danger: true })) reveal(); } }
+      ...(S.coop ? [{ label: 'Gemeinsame Ermittlung beenden', icon: 'close', onClick: confirmEndCoop }]
+        : MR.Coop && MR.Coop.ready() && !readOnly() ? [{ label: 'Gemeinsam ermitteln', icon: 'users', onClick: () => MR.Coop.start(S.p.id, coopSeed()) }] : []),
+      ...(!S.coop && compete() && MR.Duel && MR.Duel.available ? [{ label: 'Live-Duell mit diesem Fall', icon: 'trophy', onClick: () => MR.Duel.open(S.p.id) }] : []),
+      ...(S.coop ? [] : [
+        { sep: true },
+        { label: 'Neu starten', icon: 'refresh', onClick: confirmRestart },
+        { label: 'Lösung zeigen', icon: 'eye', danger: true, onClick: async () => { if (await UI.confirm({ title: 'Lösung zeigen?', text: 'Der Fall zählt dann als nicht gelöst. Danach kannst du dir den Lösungsweg ansehen.', yes: 'Lösung zeigen', danger: true })) reveal(); } }
+      ])
     ]);
+  }
+  function coopSeed() {
+    return { placements: clone(S.placements), marks: Array.from(S.marks), notes: clone(S.notes), struck: Array.from(S.struck), helps: S.helps, mistakes: S.mistakes, elapsed: S.elapsed };
+  }
+  async function confirmEndCoop() {
+    if (await UI.confirm({ title: 'Gemeinsame Ermittlung beenden?', text: 'Für euch beide endet die gemeinsame Ermittlung. Den Fall kann danach jede und jeder allein weiterspielen.', yes: 'Beenden' })) MR.Coop.end();
   }
   function openSettings(btn) {
     const s = Store.settings;
@@ -9227,6 +10766,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       '<div class="timer" aria-label="Spielzeit">' + U.icon('timer') + '<span class="num" id="pt-time">0:00</span></div>' +
       '<button class="icon-btn" data-act="pause" aria-label="Pause">' + U.icon('pause') + '</button>' +
       '<button class="player-chip" data-act="player" aria-label="Detektiv wechseln">' + (prof ? U.avatarHtml(prof) + '<span class="pc-name">' + U.esc(prof.name) + '</span>' : '') + '</button>' +
+      '<span class="partner-chip" hidden></span>' +
       '<button class="icon-btn" data-act="menu" aria-label="Fallakte, Möbel und Regeln">' + U.icon('book') + '</button>' +
       '<button class="icon-btn" data-act="settings" aria-label="Einstellungen">' + U.icon('gear') + '</button>' +
       '</div>' +
@@ -9235,6 +10775,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       '<div class="board-col"><div class="board-stage"><div class="board-frame">' +
       '<svg class="board-svg" tabindex="0" role="application" aria-label="Tatort-Grundriss ' + p.size + ' mal ' + p.size + '"></svg>' +
       '<div class="hint-float" hidden></div><div class="cell-pop" hidden role="status"></div>' +
+      '<div class="coop-veil" hidden><span>Gemeinsamer Stand wird geladen …</span></div><div class="coop-feed" aria-live="polite"></div>' +
       '</div></div>' +
       '<div class="toolbar">' +
       '<div class="seg" role="group" aria-label="Modus">' +
@@ -9259,7 +10800,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       toolbar: $('.toolbar'), doneBar: $('.done-bar'), undo: $('[data-act="undo"]'), redo: $('[data-act="redo"]'),
       check: $('[data-act="check"]'), hintBtn: $('[data-act="hint"]'), accuse: $('[data-act="accuse"]'),
       timerEl: $('#pt-time'), timerBox: $('.timer'), helpsEl: $('#pt-helps'), trayCount: $('#tray-count'), pauseCover: $('.pause-cover'),
-      duelStrip: $('.duel-strip')
+      duelStrip: $('.duel-strip'), partnerChip: $('.partner-chip'), feed: $('.coop-feed'), veil: $('.coop-veil')
     };
     board = new MR.Board(D.svg, S.p);
     board.renderStatic({ labels: Store.settings.labels });
@@ -9271,6 +10812,8 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     const on = (el, type, fn, opts) => { el.addEventListener(type, fn, opts); cleanup.push(() => el.removeEventListener(type, fn, opts)); };
     on(D.svg, 'pointerdown', onBoardDown);
     on(D.svg, 'contextmenu', onContextMenu);
+    on(D.svg, 'pointermove', (ev) => { if (S && S.coop && ev.pointerType === 'mouse' && !G && board) MR.Coop.cursor(board.cellFromClient(ev.clientX, ev.clientY)); });
+    on(D.svg, 'pointerleave', () => { if (S && S.coop) MR.Coop.cursor(null); });
     on(window, 'pointermove', onMove, { passive: false });
     on(window, 'pointerup', (ev) => endGesture(ev, false));
     on(window, 'pointercancel', (ev) => endGesture(ev, true));
@@ -9316,6 +10859,48 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     cleanup.push(() => { clearInterval(tick); tick = 0; });
   }
 
+  function coopView(v, t) {
+    if (!S || !S.coop || S.solved) return;
+    S.placements = v.placements;
+    S.marks = v.marks;
+    S.notes = v.notes;
+    S.struck = v.struck;
+    S.helps = t.helps;
+    S.mistakes = t.mistakes;
+    render();
+  }
+  function coopPartners(list) {
+    if (!S || !S.coop) return;
+    S.partners = list.map((x) => { const pr = Store.profiles.find((y) => y.id === x.pid); return Object.assign({}, x, { color: pr ? pr.color : '#c9a24a', name: pr ? pr.name : '' }); });
+    renderPartnerChip();
+    renderBoardLayer();
+    renderTray();
+  }
+  function renderPartnerChip() {
+    if (!D.partnerChip) return;
+    const list = S && S.coop ? S.partners || [] : [];
+    D.partnerChip.hidden = !list.length;
+    if (!list.length) { D.partnerChip.innerHTML = ''; return; }
+    D.partnerChip.innerHTML = list.map((x) => {
+      const pr = Store.profiles.find((y) => y.id === x.pid);
+      return '<span class="pc-partner' + (x.online ? ' is-online' : '') + '" title="' + U.esc((pr ? pr.name : '') + (x.online ? ' ermittelt mit' : ' – gerade nicht verbunden')) + '">' + (pr ? U.avatarHtml(pr) : '') + '<i aria-hidden="true"></i></span>';
+    }).join('') + '<span class="pc-label">gemeinsam</span>';
+  }
+  function coopFeed(text) {
+    if (!D.feed) return;
+    const el = U.h('<div class="cf-item"></div>');
+    el.textContent = text;
+    D.feed.appendChild(el);
+    while (D.feed.children.length > 3) D.feed.removeChild(D.feed.firstChild);
+    setTimeout(() => { el.classList.add('leaving'); setTimeout(() => el.remove(), 400); }, 4200);
+  }
+  function coopLoaded() {
+    if (!S || !S.coop) return;
+    S.coopLoading = false;
+    if (D.veil) D.veil.hidden = true;
+    lastTick = Date.now();
+    render();
+  }
   function renderDuel() {
     if (!S || !D.duelStrip) return;
     const on = !!(S.duel && MR.Duel && MR.Duel.active(S.p.id));
@@ -9337,7 +10922,13 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   function open(puzzle, opts) {
     opts = opts || {};
     const prof = Store.activeProfile();
-    const pid = prof ? prof.id : 'guest';
+    let pid = prof ? prof.id : 'guest';
+    // opening a case whose joint investigation this device takes part in continues it
+    if (!opts.coop && !opts.duel && MR.Coop && !MR.Coop.active()) {
+      const cur = MR.Coop.current(puzzle.id);
+      if (cur && Store.profiles.some((x) => x.id === cur.pid)) { MR.Coop.join(puzzle.id, cur.pid); return; }
+    }
+    if (opts.coop && opts.coop.pid) pid = opts.coop.pid;
     if (!opts.duel && MR.Duel && MR.Duel.current) {
       const cur = MR.Duel.current(puzzle.id);
       if (cur && cur.pid === pid) opts = Object.assign({}, opts, { duel: { startAt: cur.startAt, caseId: puzzle.id, resume: true } });
@@ -9346,12 +10937,19 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     let local = Store.loadSave(pid, puzzle.id);
     if (local && !U.saveFits(puzzle, local)) local = null;   // saved for an older version of this case
     if (opts.duel && !opts.duel.resume) local = null;          // a duel always starts on an empty board
+    if (opts.coop) local = null;                               // the joint board comes from the coop docs
     if (local) restore(local);
     if (opts.duel) {
       S.duel = { startAt: opts.duel.startAt, caseId: puzzle.id };
       S.introSeen = true;
       if (!opts.duel.resume) { S.solved = false; S.revealed = false; S.helps = 0; S.mistakes = 0; }
       S.elapsed = Math.max(0, Date.now() - S.duel.startAt);
+    }
+    if (opts.coop) {
+      S.coop = { sid: opts.coop.sid, startAt: opts.coop.startAt };
+      S.introSeen = true;
+      S.coopLoading = true;
+      S.elapsed = Math.max(0, Date.now() - S.coop.startAt);
     }
     Store.setLastCase(puzzle.id);
     document.body.classList.add('is-playing');
@@ -9368,12 +10966,18 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       const pb = D.root.querySelector('[data-act="pause"]');
       if (pb) pb.hidden = true;
     }
+    if (S.coop && MR.Coop) {
+      const pb = D.root.querySelector('[data-act="pause"]');
+      if (pb) pb.hidden = true;
+      if (D.veil) D.veil.hidden = false;
+      MR.Coop.attach({ view: coopView, partners: coopPartners, feed: coopFeed, loaded: coopLoaded, solved: coopSolvedRemote, ended: coopEndedRemote });
+    }
     requestAnimationFrame(sizeBoard);
     if (S.solved) { const r = Store.result(S.pid, S.p.id); if (r) U.toast('Gelöst in ' + U.fmtTime(r.bestMs) + ' – mit ' + r.stars + (r.stars === 1 ? ' Stern.' : ' Sternen.'), 'ok', 3200); }
     else if (!S.introSeen && !S.revealed && !S.duel) setTimeout(() => showDossier(true), 60);
     if (S.p.id === 'f000' && opts.tutorial) { if (S.introSeen) setTimeout(startTutorial, 300); else MR.pendingTutorial = true; }
     Store.fetchRemoteSave(pid, puzzle.id).then((remote) => {
-      if (!remote || !S || S.p.id !== puzzle.id || !U.saveFits(puzzle, remote)) return;
+      if (!remote || !S || S.coop || S.p.id !== puzzle.id || !U.saveFits(puzzle, remote)) return;
       const lu = local ? Number(local.updatedAt) || 0 : 0;
       if ((Number(remote.updatedAt) || 0) > lu + 1000 && !S.dirty) {
         restore(remote);
@@ -9386,10 +10990,15 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   }
   function close() {
     if (!S) return;
+    if (S.coop && MR.Coop) {
+      if (!S.solved) U.toast('Die gemeinsame Ermittlung läuft weiter – Startseite → Gemeinsam ermitteln.', null, 3600);
+      MR.Coop.detach();
+    }
     if (S.duel && !readOnly() && MR.Duel && MR.Duel.active(S.p.id)) U.toast('Das Duell läuft weiter – öffne den Fall wieder, um weiterzuspielen.', null, 3600);
     save();
     Store.flushSave(S.pid, S.p.id);
     UI.closePopover();
+    UI.closeAll();                          // dossier, accusation, win card … belong to this case
     while (cleanup.length) { try { cleanup.pop()(); } catch (e) { /* */ } }
     if (G) { if (G.ghost) G.ghost.remove(); removeRing(G); }
     G = null;
@@ -9407,6 +11016,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     open: open,
     close: close,
     isOpen: () => !!S,
+    isCoop: () => !!(S && S.coop),
     isDragging: () => !!(G && G.dragging),
     currentCase: () => (S ? S.p.id : null),
     currentPid: () => (S ? S.pid : null),
@@ -9527,10 +11137,10 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       '<div class="start-links"><div class="deco-rule" aria-hidden="true"><i></i></div><div class="start-link-grid">' +
       '<button class="btn" data-nav="#faelle">' + U.icon('book') + 'Alle Fälle</button>' +
       '<button class="btn" data-nav="#anleitung">' + U.icon('info') + 'Anleitung</button>' +
-      '<button class="btn" data-nav="#statistik">' + U.icon('trophy') + 'Duell & Statistik</button>' +
+      '<button class="btn" data-nav="#statistik">' + U.icon('trophy') + statsTitle() + '</button>' +
       '<button class="btn" data-nav="#optionen">' + U.icon('gear') + 'Optionen</button>' +
       '</div></div></section>' +
-      dailyHtml() +
+      dailyHtml() + (MR.Coop ? MR.Coop.cardHtml() : '') +
       '<section class="detectives"><div class="detectives-head"><h2>Detektive</h2><span class="note">' + U.esc(Store.statusText()) + '</span></div>' + dets + '</section>' +
       '</div>';
     if (MR.Daily) MR.Daily.sync(null, () => { if (MR.route().view === 'start') Screens.start(); });
@@ -9553,7 +11163,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
         (r ? '<span class="num">' + U.fmtTime(r.bestMs) + ' <span class="stars-inline">' + U.starsHtml(r.stars) + '</span></span>' : '<span class="muted">offen</span>') +
         (streak ? '<span class="streak" title="Fall des Tages in Folge">' + U.icon('trophy') + streak + (streak === 1 ? ' Tag' : ' Tage') + ' in Folge</span>' : (today ? '' : '')) + '</li>';
     }).join('');
-    const duelBtn = MR.Duel && MR.Duel.available ? '<button class="btn" data-duel-case="' + p.id + '">' + U.icon('users') + 'Live-Duell</button>' : '';
+    const duelBtn = compete() && MR.Duel && MR.Duel.available ? '<button class="btn" data-duel-case="' + p.id + '">' + U.icon('trophy') + 'Live-Duell</button>' : '';
     const [, mm, dd] = iso.split('-').map(Number);
     const sticker = U.art('dailyArt', { day: dd, month: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'][mm - 1] });
     return '<section class="daily-card"><div class="daily-plan"><span class="mini">' + miniHtml(p) + '</span>' +
@@ -9565,6 +11175,9 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       '<div class="daily-actions"><button class="btn btn-primary" data-nav="#fall-' + p.id + '">' + U.icon('magnifier') + 'Jetzt ermitteln</button>' + duelBtn + '</div></div></section>';
   }
   Screens.dailyHtml = dailyHtml;
+
+  const compete = () => Store.settings.compete === true;
+  const statsTitle = () => (compete() ? 'Duell & Statistik' : 'Statistik');
 
   /* ================================================================= CASES */
   let casesTier = U.ls.get('casesTier', null), onlyOpen = !!U.ls.get('onlyOpen', false);
@@ -9625,7 +11238,8 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
         }
         return '';
       }).join('');
-      const duel = MR.Duel && MR.Duel.available ? '<button type="button" class="case-duel" data-duel-case="' + p.id + '" aria-label="Live-Duell: ' + U.esc(p.title) + '" title="Live-Duell">' + U.icon('users') + '</button>' : '';
+      const together = MR.Coop && MR.Coop.ready() ? '<button type="button" class="case-duel case-coop" data-coop-case="' + p.id + '" aria-label="Gemeinsam ermitteln: ' + U.esc(p.title) + '" title="Gemeinsam ermitteln">' + U.icon('users') + '</button>' : '';
+      const duel = together + (compete() && MR.Duel && MR.Duel.available ? '<button type="button" class="case-duel case-duel-2' + (together ? ' second' : '') + '" data-duel-case="' + p.id + '" aria-label="Live-Duell: ' + U.esc(p.title) + '" title="Live-Duell">' + U.icon('trophy') + '</button>' : '');
       const daily = MR.Daily && MR.Daily.isDaily(p.id) ? '<span class="badge badge-daily">Fall des Tages</span>' : '';
       return '<div class="case-wrap"><button class="case-card" data-nav="#fall-' + p.id + '">' +
         '<span class="case-thumb"><span class="mini" data-mini="' + p.id + '"></span>' + emblemHtml(p.setting) + '</span>' +
@@ -9740,12 +11354,12 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
   /* ================================================================= STATS */
   let duelA = null, duelB = null;
   Screens.stats = function () {
-    Screens.topbar('Duell & Statistik');
+    Screens.topbar(statsTitle());
     const el = $view('stats');
     const profs = Store.profiles;
     const real = realCases();
     if (!profs.length) {
-      el.innerHTML = '<div class="stats-wrap"><div class="page-head"><div><span class="eyebrow">Wer ist schneller?</span><h2>Duell & Statistik</h2></div></div>' +
+      el.innerHTML = '<div class="stats-wrap"><div class="page-head"><div><span class="eyebrow">' + (compete() ? 'Wer ist schneller?' : 'Euer Fortschritt') + '</span><h2>' + statsTitle() + '</h2></div></div>' +
         '<div class="empty-note"><span>Legt zuerst eure Detektiv-Profile an.</span><button class="btn btn-small btn-primary" data-act="onboard">Profile anlegen</button></div></div>';
       return;
     }
@@ -9787,8 +11401,8 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       return '<article class="stat-card"><header>' + U.avatarHtml(pr, 'avatar-lg') + '<div><h3 style="font-size:var(--fs-lg)">' + U.esc(pr.name) + '</h3><p class="muted">' + plural(count, 'Fall', 'Fälle') + ' gelöst</p></div></header>' +
         '<div class="kpis"><div class="kpi"><b class="num">' + count + '</b><span>Gelöst</span></div><div class="kpi"><b class="num">' + realStars(pr.id) + '</b><span>Sterne</span></div><div class="kpi"><b class="num">' + U.fmtTime(total) + '</b><span>Gesamtzeit</span></div></div>' + rows + '</article>';
     }).join('');
-    el.innerHTML = '<div class="stats-wrap"><div class="page-head"><div><span class="eyebrow">Wer ist schneller?</span><h2>Duell & Statistik</h2></div></div>' +
-      banner + liveDuelHtml() + '<div class="stat-cards">' + cards + '</div>' + achievementsHtml(profs) + table +
+    el.innerHTML = '<div class="stats-wrap"><div class="page-head"><div><span class="eyebrow">' + (compete() ? 'Wer ist schneller?' : 'Euer Fortschritt') + '</span><h2>' + statsTitle() + '</h2></div></div>' +
+      teamHtml(profs, real) + (compete() ? banner + liveDuelHtml() : '') + '<div class="stat-cards">' + cards + '</div>' + achievementsHtml(profs) + (compete() ? table : '') +
       '<p class="note">Gezählt werden die 120 Kriminalfälle, der Übungsfall nicht.</p></div>';
     U.$$('[data-duel-pick]', el).forEach((b) => b.addEventListener('click', () => {
       const sel = el.querySelector('#duel-case');
@@ -9801,6 +11415,35 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     }));
   };
 
+  /** "Unser Fortschritt" (all detectives together) and the cases solved together */
+  function teamHtml(profs, real) {
+    let solved = 0, stars = 0, together = 0;
+    const joint = [];
+    real.forEach((p) => {
+      const rs = profs.map((pr) => Store.result(pr.id, p.id)).filter(Boolean);
+      if (!rs.length) return;
+      solved++;
+      stars += Math.max.apply(null, rs.map((r) => r.stars || 0));
+      const co = rs.filter((r) => r.coop);
+      if (co.length) {
+        together++;
+        const ms = Math.min.apply(null, co.map((r) => r.coopBestMs || r.bestMs || Infinity));
+        const who = new Set();
+        co.forEach((r) => { who.add(r.pid); (r.coopWith || []).forEach((x) => who.add(x)); });
+        joint.push({ p: p, ms: ms, stars: Math.max.apply(null, co.map((r) => r.stars || 0)), at: Math.max.apply(null, co.map((r) => r.coopAt || r.solvedAt || 0)), who: Array.from(who) });
+      }
+    });
+    joint.sort((a, b) => b.at - a.at);
+    const avatars = profs.slice(0, 4).map((pr) => U.avatarHtml(pr)).join('');
+    const list = joint.slice(0, 12).map((j) => '<li><span class="tj-case"><b>' + U.esc('Fall ' + j.p.n) + '</b> ' + U.esc(j.p.title) + '</span>' +
+      '<span class="tj-who">' + j.who.map((pid) => Store.profiles.find((x) => x.id === pid)).filter(Boolean).map((pr) => U.avatarHtml(pr)).join('') + '</span>' +
+      '<span class="num">' + U.fmtTime(j.ms) + '</span><span class="stars-inline">' + U.starsHtml(j.stars) + '</span></li>').join('');
+    return '<section class="panel team-progress"><div class="tp-head"><span class="tp-avatars">' + avatars + '</span><div><p class="eyebrow">Unser Fortschritt</p><h3 class="display">' + solved + ' von ' + real.length + ' Fällen gelöst</h3></div></div>' +
+      '<div class="progress" aria-hidden="true"><i style="width:' + Math.round(solved / Math.max(1, real.length) * 100) + '%"></i></div>' +
+      '<div class="kpis"><div class="kpi"><b class="num">' + solved + '</b><span>Fälle gelöst</span></div><div class="kpi"><b class="num">' + stars + '</b><span>Sterne</span></div><div class="kpi"><b class="num">' + together + '</b><span>Gemeinsam gelöst</span></div></div>' +
+      '<p class="dossier-section-title" style="margin-top:14px">Gemeinsam gelöst</p>' +
+      (list ? '<ol class="team-joint">' + list + '</ol>' : '<p class="muted">Noch kein Fall zusammen gelöst. Startet auf einer Fallakte „Gemeinsam ermitteln“ – jede und jeder auf dem eigenen Gerät.</p>') + '</section>';
+  }
   function liveDuelHtml() {
     const Duel = MR.Duel;
     if (!Duel) return '';
@@ -9876,7 +11519,9 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
       sw('conflicts', 'Konflikte sofort zeigen', 'Zwei Personen in einer Zeile oder Spalte werden rot markiert.', s.conflicts) +
       sw('labels', 'Raumnamen anzeigen', 'Namen der Räume auf dem Grundriss.', s.labels) +
       sw('anim', 'Animationen', 'Flackernde Kerzen, Wasser und Pflanzen auf dem Plan.', s.anim !== false) +
+      sw('compete', 'Wettbewerb anzeigen', 'Zeitvergleiche, „Kopf an Kopf“ und das Live-Duell.', s.compete === true) +
       '</section>' +
+      (MR.Team && MR.Team.available() ? '<section class="opt-section opt-team">' + MR.Team.cardHtml('options') + '</section>' : '') +
       '<section class="opt-section"><h3>Darstellung</h3><div class="switch" style="cursor:default"><span class="switch-text"><span>Farbschema</span><small>System folgt der Einstellung des Geräts.</small></span>' +
       '<div class="seg" role="group" aria-label="Farbschema">' + [['system', 'System'], ['light', 'Hell'], ['dark', 'Dunkel']].map((t) => '<button data-act="theme" data-theme-val="' + t[0] + '" aria-pressed="' + (s.theme === t[0]) + '">' + t[1] + '</button>').join('') + '</div></div></section>' +
       (prof ? '<section class="opt-section"><h3>Fortschritt</h3><p class="muted">Setzt Ergebnisse und angefangene Fälle von ' + U.esc(prof.name) + ' zurück.</p>' +
@@ -9888,6 +11533,7 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     }
     U.$$('[data-setting]', el).forEach((inp) => inp.addEventListener('change', () => {
       Store.setSetting(inp.dataset.setting, inp.checked);
+      if (inp.dataset.setting === 'compete') setTimeout(() => MR.rerender(), 0);
       if (inp.dataset.setting === 'sound') {
         try { window.MordsFX && window.MordsFX.sound.setEnabled(inp.checked); } catch (e) { /* */ }
         if (MR.applyTopbarSound) MR.applyTopbarSound();
@@ -10152,6 +11798,12 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
 
   /* ================================================================= global events */
   function onClick(ev) {
+    const teamBtn = ev.target.closest('[data-team-act]');
+    if (teamBtn && MR.Team) { ev.preventDefault(); MR.Team.ui.act(teamBtn.dataset.teamAct, teamBtn); return; }
+    const coopBtn = ev.target.closest('[data-coop-case]');
+    if (coopBtn && MR.Coop) { ev.preventDefault(); U.sound('tap'); MR.Coop.start(coopBtn.dataset.coopCase); return; }
+    const coopJoin = ev.target.closest('[data-coop-join]');
+    if (coopJoin && coopJoin.dataset.coopJoin && MR.Coop) { ev.preventDefault(); MR.Coop.join(coopJoin.dataset.coopJoin); return; }
     const duelBtn = ev.target.closest('[data-duel-case]');
     if (duelBtn) { ev.preventDefault(); if (MR.Duel) MR.Duel.open(duelBtn.dataset.duelCase); return; }
     const nav = ev.target.closest('[data-nav]');
@@ -10194,7 +11846,16 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     } catch (e) { /* */ }
     document.addEventListener('click', onClick);
     window.addEventListener('hashchange', () => show());
+    // "…/#team-MORD7K2QX9PA": an invitation link for the team (hosted version only)
+    let teamInvite = null;
+    const tm = /^#team-([A-Za-z0-9-]{4,30})$/.exec(location.hash || '');
+    if (tm) {
+      teamInvite = MR.Team && MR.Team.available() ? MR.Team.normalize(tm[1]) : null;
+      try { history.replaceState(null, '', location.pathname + location.search + '#start'); } catch (e) { location.hash = '#start'; }
+    }
+    if (MR.Coop) MR.Coop.onChange(() => { if (current === 'start' || current === 'cases') rerenderSoon(); });
     Store.onChange((what) => {
+      if (what === 'status' && MR.Coop) MR.Coop.init();
       if (what === 'settings') MR.applyTheme();
       if (what === 'profiles' || what === 'results' || what === 'status' || what === 'active') rerenderSoon();
       if (what === 'duels' && current === 'stats') rerenderSoon();
@@ -10225,6 +11886,9 @@ body.play-stacked .toolbar, body.play-stacked .done-bar { padding-left: max(10px
     // iOS: no page scrolling / pull-to-refresh while a figure is being dragged
     document.addEventListener('touchmove', (ev) => { if (MR.Play && MR.Play.isDragging && MR.Play.isDragging()) ev.preventDefault(); }, { passive: false });
     Promise.resolve(Store.ready).then(() => {
+      if (MR.Coop) MR.Coop.init();
+      if (MR.Team) MR.Team.ui.afterBoot();
+      if (teamInvite) MR.Team.ui.offer(teamInvite);
       if (!Store.profiles.length && !UI.modalOpen()) {
         Screens.onboarding({ onDone: () => { if (MR.Play.isOpen() && MR.Play.currentPid() === 'guest' && Store.activeProfile()) MR.Play.switchProfile(Store.activeProfile().id); } });
       }

@@ -1,13 +1,4 @@
 {
-  "name": "Mordsrätsel",
-  "short_name": "Mordsrätsel",
-  "description": "Krimi-Logikrätsel für zwei Detektive",
-  "lang": "de",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#0f1b19",
-  "theme_color": "#0f1b19",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -25,5 +16,14 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "name": "Mordsrätsel",
+  "short_name": "Mordsrätsel",
+  "description": "Krimi-Logikrätsel für zwei Detektive",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1b19",
+  "theme_color": "#0f1b19"
 }
